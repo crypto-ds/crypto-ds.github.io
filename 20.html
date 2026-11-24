@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -323,8 +352,33 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#announcements" id="toc-announcements" class="nav-link active" data-scroll-target="#announcements">Announcements</a></li>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link" data-scroll-target="#learning-outcomes">Learning outcomes</a></li>
+  <li><a href="#motivating-question" id="toc-motivating-question" class="nav-link" data-scroll-target="#motivating-question"><span class="header-section-number">20.1</span> Motivating question</a>
+  <ul class="collapse">
+  <li><a href="#a-dramatic-claim" id="toc-a-dramatic-claim" class="nav-link" data-scroll-target="#a-dramatic-claim">A dramatic claim</a></li>
+  </ul></li>
+  <li><a href="#the-idea-of-zk-proofs" id="toc-the-idea-of-zk-proofs" class="nav-link" data-scroll-target="#the-idea-of-zk-proofs"><span class="header-section-number">20.2</span> The idea of ZK proofs</a>
+  <ul class="collapse">
+  <li><a href="#proving-a-negative" id="toc-proving-a-negative" class="nav-link" data-scroll-target="#proving-a-negative">Proving a negative</a></li>
+  </ul></li>
+  <li><a href="#defining-zk-proofs" id="toc-defining-zk-proofs" class="nav-link" data-scroll-target="#defining-zk-proofs"><span class="header-section-number">20.3</span> Defining ZK proofs</a>
+  <ul class="collapse">
+  <li><a href="#cryptographic-simulation" id="toc-cryptographic-simulation" class="nav-link" data-scroll-target="#cryptographic-simulation">Cryptographic simulation</a></li>
+  </ul></li>
+  <li><a href="#constructing-a-zk-proof-of-sudoku-over-the-internet" id="toc-constructing-a-zk-proof-of-sudoku-over-the-internet" class="nav-link" data-scroll-target="#constructing-a-zk-proof-of-sudoku-over-the-internet"><span class="header-section-number">20.4</span> Constructing a ZK proof of Sudoku over the Internet</a>
+  <ul class="collapse">
+  <li><a href="#the-protocol" id="toc-the-protocol" class="nav-link" data-scroll-target="#the-protocol">The protocol</a></li>
+  <li><a href="#the-analysis" id="toc-the-analysis" class="nav-link" data-scroll-target="#the-analysis">The analysis</a></li>
+  </ul></li>
+  <li><a href="#from-sudoku-to-everything" id="toc-from-sudoku-to-everything" class="nav-link" data-scroll-target="#from-sudoku-to-everything"><span class="header-section-number">20.5</span> From Sudoku to Everything</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -349,24 +403,800 @@ ul.task-list li input[type="checkbox"] {
 
 
 <hr>
-<p>To appear</p>
+<section id="announcements" class="level3">
+<h3 class="anchored" data-anchor-id="announcements">Announcements</h3>
+<ul>
+<li>Please pick up your card</li>
+<li>HW 8 due today at 8pm, with a grace period until tomorrow at 10pm (<a href="https://beacon.nist.gov/beacon/2.0/pulse/time/previous/1795446000001">NIST beacon</a>)</li>
+<li>No class on Wednesday, and no lab on Friday</li>
+<li>HW 9 will be released on Mon 11/30</li>
+</ul>
+<hr>
+</section>
+<section id="learning-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="learning-outcomes">Learning outcomes</h3>
+<p>By the end of today’s lecture, you will learn:</p>
+<ul>
+<li>What it means to convince someone that a statement is true, without revealing the reason why</li>
+<li>How to build a zero knowledge proof for Sudoku puzzles, and why this simple result extends to build a proof of any efficiently-checkable claim</li>
+</ul>
+<hr>
+</section>
+<section id="motivating-question" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="motivating-question"><span class="header-section-number">20.1</span> Motivating question</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p>Secure multi-party computation (MPC) solves a seemingly-impossible problem:</p>
+<blockquote class="blockquote">
+<p>Many people, each with their own private data that they do not want to share, can still <strong>compute</strong> data analysis collaboratively and only reveal the result!</p>
+</blockquote>
+</div><div class="column" style="width:46%;">
+<p><img src="images/22-mpc-compute.png" class="img-fluid" width="500"></p>
+</div>
+</div>
+<div class="fragment">
+<p>Today, we will study <strong>zero knowledge proofs</strong>. They solve another seemingly-impossible problem:</p>
+<blockquote class="blockquote">
+<p>A prover can <strong>convince</strong> a verifier that a statement is true, without revealing the evidence or reason why!</p>
+</blockquote>
+</div>
+<div class="columns">
+<div class="column" style="width:43%;">
+<div class="fragment">
+<p><strong>Example 1.</strong> Two interleaved locks</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-padlocks.jpg" class="img-fluid figure-img" width="500"></p>
+<figcaption>Two padlocks (<a href="https://www.publicdomainpictures.net/en/view-image.php?image=129016">image source</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:52%;">
+<div class="fragment">
+<p><strong>Example 2.</strong> Sudoku puzzle</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-sudoku-cards.jpg" class="img-fluid figure-img" width="600"></p>
+<figcaption>Sudoku proof with playing cards (<a href="https://www.wisdom.weizmann.ac.il/~naor/PAPERS/SUDOKU_DEMO/">image source: Moni Naor</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Here is the Sudoku puzzle that you saw in lab.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-sudoku.png" class="img-fluid figure-img" width="350"></p>
+<figcaption>Sudoku puzzle</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Interactive question.</strong> Which part of the demonstration from last week’s lab convinces you that the Sudoku puzzle has a valid solution?</p>
+<ol type="A">
+<li>When the TF showed you the cards face-down on the table</li>
+<li>When the TF offered you the option to pick any row, column, or subgrid</li>
+<li>When the TF shuffled for you the cards in the chosen row, column, or subgrid</li>
+<li>When the TF revealed to you the cards Ace through 9 (in some order)</li>
+</ol>
+</div>
 <!--
-### Announcements
+::: {.fragment}
+**Example 3.** Proof of knowledge of the discrete logarithm of $h = g^x$. (We saw this in Lecture 4.)
 
-- Please pick up your card
-- Wed 11/11 at 8pm: Homework 7 due ([NIST beacon](https://beacon.nist.gov/beacon/2.0/pulse/time/previous/1794409200001))
-- Fri 11/13: Lab 11 on [EKR sections 1.2--1.3](https://securecomputation.org/docs/pragmaticmpc.pdf) and [NBFMG section 4.3](https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf)
-- Mon 11/16: Exam 3
-- Fri 11/20 at 10pm: Exam 2 retries due
-- Mon 11/23 at 8pm: Homework 8 due
+1. Prover chooses a random exponent $k$ and sends $g^k$ to the verifier.
+2. Verifier chooses one of two challenges: it requests either
+    - The discrete log of $g^k$, or
+    - The discrete log of $g^k \cdot h = g^{k+x}$.
+3. Prover responds to the challenge by sending either $k$ or $k+x$, as appropriate.
 
----
-
-### Learning outcomes
-
+The verifier accepts this proof only if $g$ raised to the power of the final message equals the challenge.
+:::
 -->
+<hr>
+<section id="a-dramatic-claim" class="level3">
+<h3 class="anchored" data-anchor-id="a-dramatic-claim">A dramatic claim</h3>
+<p>There exists a zero knowledge proof for <em>any</em> statement!</p>
+<div class="fragment">
+<p>…well, at least for any statement that can be efficiently checked by a computer, if someone gave you a potential solution. These are called “NP statements.”</p>
+</div>
+<div class="fragment">
+<p>So here are some data science examples of statements that can be proved in zero knowledge.</p>
+</div>
+<div class="fragment">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">I know the password corresponding to username <code>bob123</code></td>
+<td style="text-align: left;">Can be used for authentication to a website</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The age on my government-issued ID is <span class="math inline">\(\geq\)</span> 21</td>
+<td style="text-align: left;">Can be used to enter a bar, without revealing all of the data on your identification card</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">I have a database that satisfies a particular predicate</td>
+<td style="text-align: left;">Can be used to audit a dataset without the need for full transparency <!-- e.g., to prove that a database satisfies some social goal or regulatory requirement --></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">I have enough money in my account to cover a financial transaction</td>
+<td style="text-align: left;">This will be the basis for privacy-preserving cryptocurrencies <!-- where people can validate transactions without knowing the sender, receiver, or amount sent! --></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>Let’s try to learn some lessons from the examples we have seen so far.</p>
+<p><strong>Question.</strong> What characteristics do all of these proofs have in common?</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>There are two parties: a prover and a verifier</li>
+<li>The prover performs at least some actions that the verifier does <strong>not</strong> directly observe</li>
+<li>The actions are randomized, and there may be some (small!) probability that the proof is incorrect</li>
+</ul>
+</div>
+<hr>
+</section>
+</section>
+<section id="the-idea-of-zk-proofs" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="the-idea-of-zk-proofs"><span class="header-section-number">20.2</span> The idea of ZK proofs</h2>
+<p>A zero knowledge proof is a protocol involving two parties: a <em>prover</em> and a <em>verifier</em>. (Typically the parties are called Peggy and Victor.)</p>
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Prover Peggy<span class="math inline">\((x, w)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/alice.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+</td>
+<td style="text-align:center; vertical-align: middle">
+</td>
+<td style="text-align:center">
+output: <em>Accept</em> or <em>Reject</em>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+<div class="fragment">
+<p>Before the protocol starts:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>There is a claimed <strong>statement</strong> <span class="math inline">\(x\)</span> (i.e., the Sudoku puzzle) that is common knowledge: both the prover Peggy and verifier Victor know it</li>
+<li>The prover Peggy also has a <strong>witness</strong> <span class="math inline">\(w\)</span> (i.e., the solution to the Sukodu puzzle)</li>
+<li>Everyone knows an efficiently-computable check program <span class="math inline">\(C(x, w)\)</span> that can determine that the statement is true, given <span class="math inline">\(x\)</span> and <span class="math inline">\(w\)</span> (note that Peggy can run <span class="math inline">\(C\)</span>, but Victor cannot since he lacks <span class="math inline">\(w\)</span>)</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Once the protocol ends: the verifier outputs its judgment about whether to <strong>Accept</strong> or <strong>Reject</strong> the claim that the statement <span class="math inline">\(x\)</span> is true.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Note that the prover Peggy has no output. She already knows everything, and she is not trying to learn any new data from the conversation. Instead she is just trying to convince the verifier Victor that <span class="math inline">\(x\)</span> is true.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>What makes this problem interesting is: <em>neither party fully trusts the other one</em>.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>If Victor fully trusted Peggy, he could just take her word that the statement is true. But he wants to be <em>convinced</em> that the statement <span class="math inline">\(x\)</span> is true: he cares about the <strong>integrity</strong> of the proof.</p></li>
+<li><p>If Peggy fully trusted Victor, then she could send him the solution <span class="math inline">\(w\)</span> and let him check that <span class="math inline">\(C(x, w)\)</span> returns <code>True</code>. But Peggy wants to keep the solution <span class="math inline">\(w\)</span> <em>secret</em>: she cares about the <strong>confidentiality</strong> of the proof.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>The parties can have as many or as few rounds of interaction as the verifier wants. You can think of the interactive dialogue as Victor issuing <em>challenges</em> and Peggy providing <em>responses</em> to these challenges.</p>
+</div>
+<div class="fragment">
+<p>By the end of the interactive conversation, the verifier should be convinced that:</p>
+<ul>
+<li>The statement is true.</li>
+<li>Optionally, Peggy knows the witness <span class="math inline">\(w\)</span> that explains why the statement is true. This is called a <em>proof of knowledge</em>.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>To understand the difference between a proof and a proof of knowledge: consider the following two statements given a group element <span class="math inline">\(h = g^w\)</span>, where <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> are publicly known.</p>
+<ol type="1">
+<li>There exists a discrete log <span class="math inline">\(w = \log_{g}(h)\)</span></li>
+<li>I know the discrete log <span class="math inline">\(w = \log_{g}(h)\)</span></li>
+</ol>
+</div>
+<hr>
+<section id="proving-a-negative" class="level3">
+<h3 class="anchored" data-anchor-id="proving-a-negative">Proving a negative</h3>
+<p>Victor’s concern about the integrity of the proof is, at a high level, similar to many of the integrity concerns we’ve seen throughout this course: consistency among Byzantine generals, verifiable MPC, etc.</p>
+<p>But Peggy’s concern about the confidentiality of the witness is new and strange!</p>
+<div class="fragment">
+<p>Let’s consider the opposite concept for a moment.</p>
+<p><strong>Question.</strong> If Peggy wanted to be certain that Victor <em>did learn</em> why the statement is true, how could she accomplish this goal?</p>
+</div>
+<div class="fragment">
+<p>One option is that Peggy could send Victor the witness <span class="math inline">\(w\)</span> and allow Victor to check the proof for himself.</p>
+<p>If Peggy is concerned that the message might get lost in transit, Peggy could broadcast <span class="math inline">\(w\)</span> to many servers or post it to a public blockchain, and let Victor download it.</p>
+</div>
+<div class="fragment">
+<p>In summary: it is easy to prove that Victor has access to some particular data.</p>
+<p>But how do you prove a negative? How do you prove that Victor <strong>does not</strong> have some data?</p>
+</div>
+<div class="fragment">
+<p>It is not sufficient to claim that Peggy never sent <span class="math inline">\(w\)</span> to Victor in the interactive protocol. Why is this?</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Perhaps Peggy sent some related data, like <span class="math inline">\(w+1\)</span>, which is technically not <span class="math inline">\(w\)</span> but that would allow Victor to deduce <span class="math inline">\(w\)</span> anyway.</li>
+<li>Perhaps Peggy sent the first bit of <span class="math inline">\(w\)</span>, which is not the entire secret but is part of it.</li>
+<li>Perhaps Peggy sends nothing about <span class="math inline">\(w\)</span>… but her algorithm is vulnerable to being duped in some way. That is: maybe a malicious Victor can find a clever way to force Peggy into making one of the above two mistakes.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Instead, we must find a way to show that (even a malicious) Victor has learned <strong>nothing</strong> beyond what he already knew before talking with Peggy.</p>
+<p>That is, in the entire conversation, Victor has only learned 1 bit of new information – that the statement <span class="math inline">\(x\)</span> is true. Beyond this, everything else that Peggy sent is random noise.</p>
+</div>
+<hr>
+</section>
+</section>
+<section id="defining-zk-proofs" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="defining-zk-proofs"><span class="header-section-number">20.3</span> Defining ZK proofs</h2>
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Prover Peggy<span class="math inline">\((x, w)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/alice.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+</td>
+<td style="text-align:center; vertical-align: middle">
+</td>
+<td style="text-align:center">
+output: <em>Accept</em> or <em>Reject</em>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+<div class="fragment">
+<p>Formally, a zero knowledge proof is an interactive protocol <span class="math inline">\(\pi\)</span> that satisfies three requirements.</p>
+</div>
+<div class="fragment">
+<ol type="1">
+<li><p><strong>Completeness</strong>: every valid proof should be accepted by the verifier.</p>
+<p>In more detail: if the statement <span class="math inline">\(x\)</span> is true and both Peggy and Victor act honestly, then at the end of the protocol Victor will output <em>True</em>.</p></li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="2" type="1">
+<li><p><strong>Soundness</strong>: nearly all invalid proofs should be rejected by the verifier.</p>
+<p>In more detail: if the statement <span class="math inline">\(x\)</span> is false and Victor is honest, then it is infeasible for any prover Peggy (even a malicious one) to deceive Victor. That is, Victor will output <em>Reject</em>, except maybe with some probability <span class="math inline">\(\varepsilon\)</span> of making an error and reaching a decision of <em>Accept</em> instead.</p></li>
+</ol>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>An extension of this requirement, called <strong>knowledge soundness</strong>, states that:</p>
+<blockquote class="blockquote">
+<p>if Peggy can convince Victor to <em>Accept</em> the proof, then she must have a witness <span class="math inline">\(w\)</span> that explains why the statement is true.</p>
+</blockquote>
+<p>I am not going to provide a rigorous definition of knowledge soundness in this class.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<ol start="3" type="1">
+<li><strong>Zero knowledgeness</strong>: if the statement <span class="math inline">\(x\)</span> is true and Peggy is honest, then it is infeasible for any verifier Victor (even a malicious one) to learn anything from the proof beyond the fact that the statement is true.</li>
+</ol>
+</div>
+<hr>
+<section id="cryptographic-simulation" class="level3">
+<h3 class="anchored" data-anchor-id="cryptographic-simulation">Cryptographic simulation</h3>
+<p>One of the formative achievements in modern cryptography is to devise a way to formalize this claim – that is, to prove a negative.</p>
+<div class="fragment">
+<p>Here is how it works. The main insight is to create a new computer program called the <strong>simulator</strong> <span class="math inline">\(S\)</span>.</p>
+<ul>
+<li>The simulator is a figment of Victor’s imagination – it does not really exist</li>
+<li>The simulator’s job is to take on the role of the prover and to forge a proof</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Wait hang on, that doesn’t sound right! If a proof can be forged, then it wouldn’t be sound!</p>
+</div>
+<div class="fragment">
+<p>To resolve this conundrum, we only insist that the simulator forge a proof back to Victor himself.</p>
+<ul>
+<li>The simulator will take on the role of the prover, and it will interact with Victor</li>
+<li>Whenever Victor issues a challenge, the simulator will respond to it too, just like the real prover does</li>
+</ul>
+</div>
+<div class="fragment">
+<p>So we can imagine two scenarios:</p>
+<ol type="1">
+<li>Victor is talking to a real prover Peggy (who has a witness <span class="math inline">\(w\)</span>).
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Prover Peggy<span class="math inline">\((x, w)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/alice.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi_\text{Real}} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+</td>
+<td style="text-align:center; vertical-align: middle">
+</td>
+<td style="text-align:center">
+output: <em>Accept</em> or <em>Reject</em>
+</td>
+</tr>
+</tbody>
+</table>
+</center></li>
+<li>Victor is talking to this imaginary simulator (who doesn’t know any witness).
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Simulator<span class="math inline">\((x)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/server.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi_\text{Fake}} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+</td>
+<td style="text-align:center; vertical-align: middle">
+</td>
+<td style="text-align:center">
+output: <em>Accept</em> or <em>Reject</em>
+</td>
+</tr>
+</tbody>
+</table>
+</center></li>
+</ol>
+</div>
+<div class="fragment">
+<p>Now, we can formalize the <strong>zero knowledgeness</strong> requirement:</p>
+<blockquote class="blockquote">
+<p>For any verifier <span class="math inline">\(V\)</span> and statement <span class="math inline">\(x\)</span>, there exists a simulator <span class="math inline">\(S\)</span> such that it is infeasible to tell the difference between <!-- the random variables --> the real interaction <span class="math inline">\(\pi_\text{Real}\)</span> and the simulated one <span class="math inline">\(\pi_\text{Fake}\)</span>.</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>It is easiest to think through the concept of simulation using an example. Let’s go back to our Sudoku puzzle from lab.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-sudoku.png" class="img-fluid figure-img" width="350"></p>
+<figcaption>Sudoku puzzle</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p>Every time the verifier Victor issues a challenge to open one row, column, or grid:</p>
+<ul>
+<li>He already “knows” what he is expecting to see: <em>the numbers 1 through 9, in a random order</em></li>
+<li>Hence: it isn’t really the cards themselves that convince Victor that the proof is true <!--- The cards essentially provide "no data." --></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Instead what convinces Victor is that:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Peggy already committed to the cards beforehand (i.e., placed them facedown and cannot change them later), before Victor’s challenge</li>
+<li>The publicly visible cards correspond to the actual puzzle <span class="math inline">\(x\)</span> that Victor wanted to know whether it is solveable</li>
+<li>Peggy is capable of responding to many challenges from Victor in a consistent way – that is, from the same commitment of the cards</li>
+</ul>
+</div>
+<hr>
+</section>
+</section>
+<section id="constructing-a-zk-proof-of-sudoku-over-the-internet" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="constructing-a-zk-proof-of-sudoku-over-the-internet"><span class="header-section-number">20.4</span> Constructing a ZK proof of Sudoku over the Internet</h2>
+<p>The zero knowledge proof of a Sudoku puzzle works well in our classroom. But what if Peggy and Victor are not in the same place?</p>
+<ul>
+<li>Suppose Peggy and Victor are communicating via a text messaging program over the Internet</li>
+<li>We will use cryptographic commitments as the digital version of a face-down playing card</li>
+</ul>
+<div class="fragment">
+<p>Additionally, I’m going to use one more property of Sudoku puzzles: if I permute all of the numbers in the range 1-9 (both the public and secret numbers), then the result is still a Sudoku puzzle.</p>
+<!--
+- So: if Peggy knows the solution to one Sudoku puzzle, then she actually knows the answer to $9! = 362,880$ different Sudoku puzzles
+- Using commitments and permutations, we can make a zero knowledge proof for Sudoku over the Internet
+-->
+<center>
+<table border="1" cellpadding="5">
+<tbody><tr>
+<th>
+Original
+</th>
+<th>
+1
+</th>
+<th>
+2
+</th>
+<th>
+3
+</th>
+<th>
+4
+</th>
+<th>
+5
+</th>
+<th>
+6
+</th>
+<th>
+7
+</th>
+<th>
+8
+</th>
+<th>
+9
+</th>
+</tr>
+<tr>
+<td>
+Permuted
+</td>
+<td>
+3
+</td>
+<td>
+2
+</td>
+<td>
+7
+</td>
+<td>
+9
+</td>
+<td>
+4
+</td>
+<td>
+5
+</td>
+<td>
+6
+</td>
+<td>
+1
+</td>
+<td>
+8
+</td>
+</tr>
+</tbody></table>
+</center>
+</div>
+<hr>
+<section id="the-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="the-protocol">The protocol</h3>
+<p>[<strong>Acknowledgment</strong>: this part of the lecture follows a blog post by <a href="https://medium.com/coinmonks/walkthrough-of-an-interactive-zero-knowledge-proof-for-sudoku-puzzle-ac563588f1a8">Andreas Pogiatzis</a>.]</p>
+<p>Here is the setup. Both Peggy and Victor know a Sudoku puzzle, and Peggy also knows its solution.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-sudokuproof-setup.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Sudoku puzzle with solution (image source: <a href="https://medium.com/coinmonks/walkthrough-of-an-interactive-zero-knowledge-proof-for-sudoku-puzzle-ac563588f1a8">Andreas Pogiatzis</a>)</figcaption>
+</figure>
+</div>
+<!-- We are going to do the digital version of every step from the physical Sudoku proof. The one exception is that it is difficult digitally to shuffle the cards after Victor chooses the challenge row/column/subgrid. So instead, Peggy will shuffle beforehand... and she may need to prove that her shuffling is properly performed. -->
+<div class="fragment">
+<p><strong>Step 1.</strong> Peggy creates a random new puzzle and its solution, by creating a random permutation of the numbers 1 through 9. (In essence, Peggy is “pre-shuffling” every row, column, and subgrid.)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-sudokuproof-permute.png" class="img-fluid figure-img" width="800"></p>
+<figcaption>Peggy permutes the puzzle (image source: <a href="https://medium.com/coinmonks/walkthrough-of-an-interactive-zero-knowledge-proof-for-sudoku-puzzle-ac563588f1a8">Andreas Pogiatzis</a>)</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Step 2.</strong> Peggy commits to each cell of the puzzle. (Remember that each commitment needs its own one-time randomness!) She sends all 81 commitments to Victor.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/21-sudokuproof-commit.png" class="img-fluid figure-img" width="800"></p>
+<figcaption>Peggy commits to the entries of the permuted puzzle (image source: <a href="https://medium.com/coinmonks/walkthrough-of-an-interactive-zero-knowledge-proof-for-sudoku-puzzle-ac563588f1a8">Andreas Pogiatzis</a>)</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Step 3.</strong> Victor requests that Peggy do one of the following.</p>
+<ul>
+<li>Open all 9 commitments on a row of Victor’s choice.</li>
+<li>Open all 9 commitments on a column of Victor’s choice.</li>
+<li>Open all 9 commitments on a grid of Victor’s choice.</li>
+<li>Open all of the public (yellow) values and share the permutation <span class="math inline">\(M\)</span> that links the original puzzle with the permuted puzzle.</li>
+</ul>
+<p>Note that there are a total of 28 possible actions that Victor can request here.</p>
+</div>
+<div class="fragment">
+<p><strong>Step 4.</strong> Peggy performs the requested action by opening the commitments to the relevant cells, but no others. Victor then checks that the commitments satisfy the desired property.</p>
+<ul>
+<li>If a row, column, or grid was opened: check that the numbers are 1 through 9 in some order.</li>
+<li>If the public values and <span class="math inline">\(M\)</span> are opened, check that the opened puzzle really is a permuted version of the original (public) puzzle.</li>
+</ul>
+<p>If so, Victor outputs <strong>Accept</strong>. Otherwise he outputs <strong>Reject</strong>.</p>
+</div>
+<hr>
+</section>
+<section id="the-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="the-analysis">The analysis</h3>
+<p>Does this proof satisfy the three criteria of a zero knowledge proof? Let’s check.</p>
+<div class="fragment">
+<p><strong>Completeness</strong> is the easiest requirement to think about. If Peggy is telling the truth, then her permuted and committed Sudoku puzzle will be correct. Hence, it will satisfy any of the 28 actions that an honest Victor could request.</p>
+</div>
+<div class="fragment">
+<p><strong>Soundness</strong> is a bit more complicated to reason about. Remember that soundness is about catching a malicious prover.</p>
+<blockquote class="blockquote">
+<p>If the statement <span class="math inline">\(x\)</span> is false and Victor is honest, then it is infeasible for any prover Peggy (even a malicious one) to deceive Victor. That is, Victor will output <em>Reject</em>, except maybe with some probability <span class="math inline">\(\varepsilon\)</span> of making an error and reaching a decision of <em>Accept</em> instead.</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>If Peggy is lying and the Sudoku puzzle actually has no solution, then:</p>
+<ul>
+<li>Peggy’s permuted &amp; committed puzzle has to be wrong <em>somewhere</em> (after all: if it satisfies the rules for all rows, columns, and grids and connects to the real puzzle <span class="math inline">\(x\)</span>, then it <strong>is</strong> a valid Sudoku solution!)</li>
+<li>We don’t know which of the 28 conditions Peggy has violated, but it has to be at least one of them</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Hence, if the statement <span class="math inline">\(x\)</span> is false, then Victor will catch Peggy with at least probability <span class="math inline">\(\frac{1}{28}\)</span>; or in other words, Peggy will get away with cheating with probability at most <span class="math inline">\(\varepsilon = \frac{27}{28} = 0.9643\)</span>.</p>
+</div>
+<div class="fragment">
+<p>That’s… actually not very satisfying.</p>
+<p><strong>Question.</strong> How can we reduce the soundness error?</p>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. We can amplify the soundness via <strong>repetition</strong>.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Run the proof many times, either in sequence or in parallel</li>
+<li>Each time, Peggy chooses a new permutation <span class="math inline">\(M\)</span> and new commitments for each cell</li>
+<li>Each time, Victor has a chance to catch Peggy in a lie</li>
+<li>If they repeat the protocol <span class="math inline">\(k\)</span> times, then Peggy gets away with cheating with probability <span class="math inline">\(\leq (27/28)^k\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Interactive question.</strong> If Victor wants to be convinced that the Sudoku puzzle is solveable with probability at least <span class="math inline">\(1 - \frac{1}{2^{128}}\)</span>, then how many times <span class="math inline">\(k\)</span> must Peggy and Victor repeat the proof?</p>
+<ol type="A">
+<li>Between 1 and 10</li>
+<li>Between 10 and 100</li>
+<li>Between 100 and 1000</li>
+<li>Between 1000 and 10,000</li>
+</ol>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. We can find the minimum number of repetitions <span class="math inline">\(k\)</span> by solving</p>
+<p><span class="math display">\[ \begin{align*}
+(27/28)^k &amp;\leq 2^{-128} \qquad \qquad \text{now take the $\log_2$ of both sides}\\
+k \cdot \log_2(27/28) &amp; \leq -128 \qquad \qquad \text{using the fact that $\log_2(a^b) = b \cdot \log_2(a)$}\\
+k &amp; \geq \frac{128}{\log_2(28/27)} \qquad \text{multiplying both sides by $-1$ flips the inequality}\\
+k &amp; \geq 2440
+\end{align*} \]</span></p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Admittedly, this requires that Peggy and Victor construct, exchange, and open a lot of Sudoku puzzles. At least computing power and network communication are cheap nowadays!</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Zero knowledgeness</strong> is also a subtle point to reason about. Remember that our goal is to construct a <em>simulator</em> whose actions look identical to the real prover Peggy’s work in the real world.</p>
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Simulator<span class="math inline">\((x)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/server.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi_\text{Fake}} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+</td>
+<td style="text-align:center; vertical-align: middle">
+</td>
+<td style="text-align:center">
+output: <em>Accept</em> or <em>Reject</em>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+<div class="fragment">
+<p>But also: the simulator isn’t real; it’s just a figment of Victor’s mind.</p>
+<!-- And as a result, the simulator already "knows" the decisions that Victor will take -- specifically, which of the 28 checks Victor will choose to test Peggy on. -->
+<p>As a result, the simulator (who does not know the Sudoku solution <span class="math inline">\(w\)</span>) can interact with Victor by using a fake puzzle that is <em>only</em> correct on the opened commitments, but nowhere else.</p>
+</div>
+<div class="fragment">
+<p>To make this claim rigorous, let’s change the protocol slightly by adding a new round of interaction at the start of the zero knowledge proof.</p>
+<ol type="1">
+<li><em>Victor commits to his choice of action in step 3 below</em>.</li>
+<li>Peggy creates a random new puzzle, and she sends all 81 commitments to the permuted puzzle to Victor.</li>
+<li>Victor <em>opens his commitment from step 1 and</em> requests that Peggy do one of 28 specified actions.</li>
+<li>Peggy performs the requested action by opening the commitments to the relevant cells. Victor checks that they satisfy the desired property.</li>
+</ol>
+</div>
+<div class="fragment">
+<p>When we say that the simulator and Victor are the same party, what we mean formally is that they are both just computer programs that are controlled by the same entity. Here is how the simulator can take advantage of this fact.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>Since the simulator doesn’t know the real solution <span class="math inline">\(w\)</span>, it makes up a fake (and incorrect) Sudoku solution.</p></li>
+<li><p>The simulator interacts with Victor in steps 1, 2, and 3 of the protocol. Because the commitments are hiding, Victor cannot (yet) tell that the simulator is using a fake puzzle. <!-- Victor would find out if we continued on to step 4, though. --></p></li>
+<li><p>After step 3, the simulator has now learned which action Victor will ask. Now the simulator (which is just a thought experiment; it isn’t real) can <strong>rewind time</strong> (and Victor’s state) back to the end of step 1, create a new puzzle that is correct on the desired row/column/grid/public values, and complete the rest of the proof in the same way as the honest prover would.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>That’s it! The simulator’s “rewinding” superpower is how we formalize the mental experiment that Victor could have envisioned the proof on his own.</p>
+<!-- This is how we formalize the intuitive claim from before that:
+
+> It isn't really the cards themselves that convince Victor that the proof is true. Instead what convinces Victor is that Peggy already committed to the cards beforehand.
+-->
+</div>
+<hr>
+</section>
+</section>
+<section id="from-sudoku-to-everything" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="from-sudoku-to-everything"><span class="header-section-number">20.5</span> From Sudoku to Everything</h2>
+<p><strong>Question.</strong> If we have a digital way to prove that a Sudoku puzzle can be solved, what else can we do with this?</p>
+<div class="fragment">
+<p><em>Answer</em>. Amazingly, you can do quite a lot!</p>
+<ul>
+<li><p>If you take a complexity theory course, you will learn that Sudoku puzzles (if you extend them to be larger than <span class="math inline">\(9 \times 9\)</span>) have the property of being <strong>NP-complete</strong></p></li>
+<li><p>In simple terms, what this means is that you can take <strong>any</strong> problem that has an efficiently-computable check program <span class="math inline">\(C(x, w)\)</span> and convert it into a Sudoku puzzle, so that the original problem is true if and only if the corresponding Sudoku puzzle is true</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>The punchline is that: you can prove <em>any computational statement</em> in zero knowledge!</p>
+<ul>
+<li>Knowing the password corresponding to username <code>bob123</code></li>
+<li>Revealing only that my government-issued ID has age <span class="math inline">\(\geq\)</span> 21</li>
+<li>Auditing a dataset, and showing that it satisfies a particular predicate</li>
+<li>Proving that a cryptocurrency account has sufficient funds to cover a financial transaction</li>
+</ul>
+</div>
+<div class="fragment">
+<p>However, the approach we took today is not the most efficient way to construct a proof. In particular, this approach (of turning any problem into a Sudoku puzzle) is inefficient in at least three metrics.</p>
+</div>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li><p><strong>Computation</strong>: converting from a general problem to a Sudoku puzzle is computationally intensive; it would be better to find new ways to prove directly the statements that are of interest to us <!--- In the next few lectures, we will design proofs that can be calculated in seconds or even milliseconds. --></p></li>
+<li><p><strong>Interaction</strong>: the proof we constructed today only convinces a single verifier Victor; if Peggy wants to convince someone else then she will have to start all over again <!--- In future lectures, we will design a single proof that you can post to a blockchain and that will convince everyone! --></p></li>
+<li><p><strong>Communication</strong>: in order to reduce the soundness error, the digital Sudoku proof must create thousands of permuted/committed Sudoku puzzles and send them all over the Internet <!-- the prover must send many kilobytes or megabytes of data to convince the verifier of a single Sudoku puzzle proof --> <!--- On a blockchain, remember that you pay fees that are directly proportional to the amount of data that you post onto the blockchain, so posting the proof that we constructed today would be cost-prohibitive. Instead, we will design proofs that take up just a few hundred bytes of data -- essentially the same as a signature! --></p></li>
+</ol>
+</div>
+<div class="fragment">
+<p>Next time: we will discuss <!-- two kinds of --> zero knowledge proofs that are faster, non-interactive, and succinct.</p>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
