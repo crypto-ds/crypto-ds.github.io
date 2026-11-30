@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -323,8 +352,35 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#announcements" id="toc-announcements" class="nav-link active" data-scroll-target="#announcements">Announcements</a></li>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link" data-scroll-target="#learning-outcomes">Learning outcomes</a></li>
+  <li><a href="#review-from-last-lecture" id="toc-review-from-last-lecture" class="nav-link" data-scroll-target="#review-from-last-lecture">Review from last lecture</a></li>
+  <li><a href="#zk-proofs-from-mpc" id="toc-zk-proofs-from-mpc" class="nav-link" data-scroll-target="#zk-proofs-from-mpc"><span class="header-section-number">21.1</span> ZK proofs from MPC</a>
+  <ul class="collapse">
+  <li><a href="#security-analysis" id="toc-security-analysis" class="nav-link" data-scroll-target="#security-analysis">Security analysis</a></li>
+  </ul></li>
+  <li><a href="#zk-proofs-from-mpc-in-the-head" id="toc-zk-proofs-from-mpc-in-the-head" class="nav-link" data-scroll-target="#zk-proofs-from-mpc-in-the-head"><span class="header-section-number">21.2</span> ZK proofs from MPC-in-the-head</a>
+  <ul class="collapse">
+  <li><a href="#an-insight" id="toc-an-insight" class="nav-link" data-scroll-target="#an-insight">An insight</a></li>
+  <li><a href="#another-insight" id="toc-another-insight" class="nav-link" data-scroll-target="#another-insight">Another insight</a></li>
+  <li><a href="#security-analysis-1" id="toc-security-analysis-1" class="nav-link" data-scroll-target="#security-analysis-1">Security analysis</a></li>
+  </ul></li>
+  <li><a href="#non-interactive-proofs" id="toc-non-interactive-proofs" class="nav-link" data-scroll-target="#non-interactive-proofs"><span class="header-section-number">21.3</span> Non-interactive proofs</a>
+  <ul class="collapse">
+  <li><a href="#the-fiat-shamir-transform" id="toc-the-fiat-shamir-transform" class="nav-link" data-scroll-target="#the-fiat-shamir-transform">The Fiat-Shamir transform</a></li>
+  </ul></li>
+  <li><a href="#zk-snarks" id="toc-zk-snarks" class="nav-link" data-scroll-target="#zk-snarks"><span class="header-section-number">21.4</span> zk-SNARKs</a>
+  <ul class="collapse">
+  <li><a href="#why-this-is-hard" id="toc-why-this-is-hard" class="nav-link" data-scroll-target="#why-this-is-hard">Why this is hard</a></li>
+  <li><a href="#why-this-is-possible" id="toc-why-this-is-possible" class="nav-link" data-scroll-target="#why-this-is-possible">Why this is possible</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -349,26 +405,695 @@ ul.task-list li input[type="checkbox"] {
 
 
 <hr>
-<p>To appear</p>
+<section id="announcements" class="level3">
+<h3 class="anchored" data-anchor-id="announcements">Announcements</h3>
+<ul>
+<li>Please pick up your card</li>
+<li>Exam 2 retries have been graded</li>
+<li>Exam 3 grades will be returned today: review our feedback and submit your retries by <strong>Monday, Dec 7 at 10pm</strong></li>
+<li>Homework 9 will be released today and due on <em>Mon, Dec 7</em> with a grace period until <strong>Wed, Dec 9 at 10pm</strong></li>
+<li>There is no Homework 10; everyone has received full credit for it</li>
+<li>Please read the course syllabus to recall how the final course grade is calculated from the exam points and learning credits</li>
+</ul>
+<hr>
+</section>
+<section id="learning-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="learning-outcomes">Learning outcomes</h3>
+<p>By the end of today’s lecture, you will learn:</p>
+<ul>
+<li>How to build a fast ZK proof using the ideas we learned about MPC</li>
+<li>How to build a succinct ZK proof using some fancier math</li>
+</ul>
+<hr>
+</section>
+<section id="review-from-last-lecture" class="level3">
+<h3 class="anchored" data-anchor-id="review-from-last-lecture">Review from last lecture</h3>
+<p>Secure multi-party computation (MPC) solves a seemingly-impossible problem:</p>
+<blockquote class="blockquote">
+<p>Many people, each with their own private data that they do not want to share, can still <strong>compute</strong> data analysis collaboratively and only reveal the result!</p>
+</blockquote>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:49%;">
+<p>Zero knowledge solves another seemingly-impossible problem:</p>
+<blockquote class="blockquote">
+<p>A prover can <strong>convince</strong> a verifier that a statement is true, without revealing the evidence or reason why!</p>
+</blockquote>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Prover Peggy<span class="math inline">\((x, w)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/alice.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+</td>
+<td style="text-align:center; vertical-align: middle">
+</td>
+<td style="text-align:center">
+output: <em>Accept</em> or <em>Reject</em>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Before a ZK proof begins, both parties know:</p>
+<ul>
+<li>The claimed <strong>statement</strong> <span class="math inline">\(x\)</span> (e.g., a Sudoku puzzle)</li>
+<li>An efficient algorithm called the <strong>check program</strong> <span class="math inline">\(C(x, w)\)</span> <!-- with a boolean output --> that tests whether a claimed solution <span class="math inline">\(w\)</span> actually solves the statement, if <span class="math inline">\(w\)</span> were to be provided</li>
+</ul>
+<p>Prover Peggy also has a <strong>witness</strong> <span class="math inline">\(w\)</span> (e.g., solution to the Sukodu puzzle)</p>
+</div>
+<div class="fragment">
+<p>At the end of the protocol: the verifier Victor outputs its judgment about whether to <strong>Accept</strong> or <strong>Reject</strong> the claim that statement <span class="math inline">\(x\)</span> is true.</p>
+</div>
+<div class="fragment">
+<p>A zero knowledge proof satisfies three properties.</p>
+<ol type="1">
+<li><em>Completeness</em>: if both Peggy and Victor are honest, then every valid proof should be accepted</li>
+<li><em>Soundness</em>: even if Peggy is dishonest, then every proof of an invalid statement (e.g., a Sudoku puzzle that has no solution) should be rejected</li>
+<li><em>Zero knowledgeness</em>: even if Victor is dishonest, it is infeasible to learn <em>anything</em> from the proof beyond the fact that the statement <span class="math inline">\(x\)</span> is true</li>
+</ol>
+</div>
+<div class="fragment">
+<p>Last time, we designed a zero knowledge proof for Sudoku puzzles. It turns out that any efficiently-checkable problem can be converted into a Sudoku puzzle, but this approach to ZK is inefficient in:</p>
+<ul>
+<li>Computation <!-- converting from a general problem to a Sudoku puzzle is computationally intensive --></li>
+<li>Interaction <!-- the proof we constructed only convinces a single verifier Victor; if Peggy wants to convince someone else then she will have to start all over again --></li>
+<li>Communication <!-- the prover must send many kilobytes or megabytes of data to convince the verifier of a single Sudoku puzzle proof --></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Today, we will discuss two new kinds of ZK proofs that perform better in these metrics.</p>
+</div>
+<hr>
+</section>
+<section id="zk-proofs-from-mpc" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="zk-proofs-from-mpc"><span class="header-section-number">21.1</span> ZK proofs from MPC</h2>
+<p>As a starting point for today, <!-- stepping stone toward today's first construction, --> let’s imagine the following “hybrid” construction between ZK and MPC.</p>
+<div class="fragment">
+<ul>
+<li>As with zero knowledge: there is a public statement <span class="math inline">\(x\)</span>, Peggy knows the solution <span class="math inline">\(w\)</span>, and Victor wants to be convinced that Peggy knows it.</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>As with MPC: Peggy and Victor have access to a collection of <span class="math inline">\(n\)</span> outsourced cloud servers. Assume that both Peggy and Victor trust that
+<ul>
+<li>none of the servers is actively malicious, and</li>
+<li>at most <span class="math inline">\(t\)</span> of them would try to collude in order to recover any secret data.</li>
+</ul></li>
+</ul>
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Prover Peggy<span class="math inline">\((x, w)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/alice.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+<img src="images/19-server.png" height="100">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<img src="images/19-server.tif" height="100">
+</td>
+<td style="text-align:center">
+<img src="images/19-another-server.tif" height="100">
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</div>
+<div class="fragment">
+<p><strong>Question.</strong> How can Peggy and Victor take advantage of the outsourced cloud servers? Remember that Peggy wants to convince Victor that she knows <span class="math inline">\(w\)</span>, but without sharing <span class="math inline">\(w\)</span> with Victor or the cloud servers.</p>
+</div>
+<div class="fragment">
+<p><strong>Construction.</strong> Here is an idea:</p>
+</div>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li>Peggy acts as the data owner in the MPC protocol, and she provides secret shares of <span class="math inline">\(w\)</span> to all cloud servers. She also sends <span class="math inline">\(x\)</span> in the clear – remember that the statement <span class="math inline">\(x\)</span> is not meant to be a secret.</li>
+</ol>
+<!--- <img src="images/22-mpc-share.png" alt="Outsourced MPC: secret sharing of inputs" width="700"> -->
+<ol class="incremental" start="2" type="1">
+<li>Given their shares <span class="math inline">\(w_1, w_2, \ldots, w_n\)</span>: the cloud computing servers use MPC to securely compute the check program <span class="math inline">\(C(x, w)\)</span>, which tests whether Peggy’s solution is correct. The computing servers obtain secret shares <span class="math inline">\(y_1, y_2, \ldots, y_n\)</span> of the answer.</li>
+</ol>
+<!---
+<img src="images/22-mpc-compute.png" alt="Outsourced MPC: computing the desired function" width="700">
+-->
+<ol class="incremental" start="3" type="1">
+<li><p>Victor acts as the data analyst: he wants to know the result of <span class="math inline">\(C(x, w)\)</span>. The outsourced servers send their shares of <span class="math inline">\(y\)</span> to Victor; once he has them all, he can use them to reconstruct <span class="math inline">\(y\)</span> itself. <!-- Remember that $y$ is the bit that tells us whether the check program succeeded. --></p>
+<p>If <span class="math inline">\(y\)</span> = <code>true</code> then the verifier <strong>Accepts</strong> the proof, otherwise he <strong>Rejects</strong> the proof.</p></li>
+</ol>
+</div>
+<!---
+<img src="images/22-mpc-reconstruct.png" alt="Outsourced MPC: reconstructing the answer for the data analyst" width="700">
+-->
+<hr>
+<section id="security-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="security-analysis">Security analysis</h3>
+<div id="thm-warmup" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 21.1</strong></span> If the computing servers use an MPC protocol that is secure against a passive eavesdropper Eve, then this construction achieves all of the requirements of a ZK proof. <!-- completeness, soundness, and the zero knowledgeness property --></p>
+</div>
+<div class="fragment">
+<p>Let’s think about why this construction works. To start, recall that a general-purpose MPC protocol is secure against passive Eve <!-- (rather than active Mallory) --> if it satisfies the following two properties.</p>
+<ol type="1">
+<li><p><strong>Correctness</strong>: if all servers act honestly, then the MPC correctly computes shares of the result <span class="math inline">\(y = C(x, w)\)</span></p></li>
+<li><p><strong><span class="math inline">\(t\)</span>-perfect secrecy</strong>: given fewer than <span class="math inline">\(t\)</span> shares of any value (e.g., <span class="math inline">\(w\)</span>, or any intermediate variable during the computation), it is impossible to learn any data</p></li>
+</ol>
+</div>
+<div class="fragment">
+<p>Let’s see how we can use the MPC properties in order to satisfy the three requirements of zero knowledge.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p><strong>Completeness</strong> says that if everyone is honest, then valid statements will be accepted.</p>
+<p>This follows from the correctness of the MPC protocol: if the statement <span class="math inline">\(x\)</span> is true and Peggy has a valid witness <span class="math inline">\(w\)</span>, then the outsourced servers will jointly calculate <span class="math inline">\(y = C(x, w)\)</span> correctly and give shares of <span class="math inline">\(y\)</span> to Victor.</p></li>
+<li><p><strong>Soundness</strong> says that if the statement <span class="math inline">\(x\)</span> is false, then Victor will reject the proof.</p>
+<p>Once again this follows from the correctness of the MPC protocol. If the statement is false, then there is no witness <span class="math inline">\(w\)</span> that will cause <span class="math inline">\(C(x, w)\)</span> = <code>true</code>. So no matter what value <span class="math inline">\(w^*\)</span> that Peggy secret-shares with the outsourced servers, they will correctly compute <span class="math inline">\(C(x, w^*)\)</span> = <code>false</code> and Victor will reject the proof.</p></li>
+<li><p><strong>Zero-knowledgeness</strong> says that Victor cannot learn anything from the proof, beyond the fact that the statement is true.</p>
+<p>This follows from the <span class="math inline">\(t\)</span>-perfect secrecy of the underlying MPC protocol. Even if Victor is colluding with up to <span class="math inline">\(t\)</span> of the outsourced servers, those shares alone are insufficient to learn anything about the witness <span class="math inline">\(w\)</span>, or anything else. All of the shares that the <span class="math inline">\(t\)</span> servers see are uniformly random, and Victor could have dreamed them up in his mind before the interaction with Peggy.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>And that’s it! Let’s take a step back and admire what we’ve done here.</p>
+<blockquote class="blockquote">
+<p>If Peggy and Victor have access to a collection of outsourced servers, then they can use <em>any</em> MPC protocol in order to build a zero knowledge proof!</p>
+</blockquote>
+<p>This idea will work using <em>any</em> MPC protocol where the outsourced servers are passive eavesdroppers, like the 3-party MPC protocol that we designed in <a href="18.html#mpc-against-eve">Lecture 18</a>. <!-- Lecture 19 --> <!-- The prover can secret-share the witness -- which might contain one number, or a vector of several numbers such as each cell of a Sudoku solution -- and then the 3 computing servers can jointly calculate whether the check program returns `true` or `false`. --></p>
+</div>
+<hr>
+</section>
+</section>
+<section id="zk-proofs-from-mpc-in-the-head" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="zk-proofs-from-mpc-in-the-head"><span class="header-section-number">21.2</span> ZK proofs from MPC-in-the-head</h2>
+<p>While the ZK proof we have built is elegant, it also suffers from a few drawbacks.</p>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li>Peggy and Victor need to find a collection of outsourced servers to help them, and trust that they are not all colluding to reconstruct Peggy’s witness <span class="math inline">\(w\)</span></li>
+<li>MPC protocols require a lot of network communication between the servers (which is often more expensive than computation on a commercial cloud)</li>
+</ol>
+</div>
+<div class="fragment">
+<p>So our next question is: can we do even better?</p>
+</div>
+<hr>
+<section id="an-insight" class="level3">
+<h3 class="anchored" data-anchor-id="an-insight">An insight</h3>
+<div class="columns">
+<div class="column" style="width:43%;">
+<p>Here is a wacky idea: what if Peggy runs <strong>all</strong> of the MPC computing servers by herself?</p>
+<div class="fragment">
+<ul>
+<li>This sounds strange! After all, MPC is about <strong>multiple parties</strong> computing together</li>
+<li>Remember that MPC only provided perfect secrecy if <span class="math inline">\(\leq t\)</span> of the computing servers are colluding</li>
+</ul>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:43%;">
+<center>
+<table align="center">
+<thead>
+<tr>
+<th style="text-align:center">
+Prover Peggy<span class="math inline">\((x, w)\)</span>
+</th>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">
+Verifier Victor<span class="math inline">\((x)\)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">
+<img src="images/alice.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<span class="math inline">\(\begin{array}{c} \underset{\longleftarrow}{\pi} \\ \longrightarrow \\ \vdots \\ \longrightarrow \end{array}\)</span>
+</td>
+<td style="text-align:center">
+<img src="images/bob.png" class="quarto-figure quarto-figure-center" height="125">
+</td>
+</tr>
+<tr>
+<td style="text-align:center">
+<img src="images/19-server.png" height="100">
+</td>
+<td style="text-align:center; vertical-align: middle">
+<img src="images/19-server.tif" height="100">
+</td>
+<td style="text-align:center">
+<img src="images/19-another-server.tif" height="100">
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</div>
+</div>
+<div class="fragment">
+<p>If Peggy runs all <span class="math inline">\(n\)</span> servers, we cannot provide perfect secrecy against Peggy anymore.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>But that’s okay here since Peggy already knows all data (public statement <span class="math inline">\(x\)</span> and secret witness <span class="math inline">\(w\)</span>) <!--
+  - The statement $x$ is public knowledge: everyone knows that.
+  - The witness $w$ is Peggy's own data. Victor doesn't contribute any inputs into the secure computation.
+--></li>
+<li>In our earlier analysis of zero knowledgeness, we only needed <span class="math inline">\(t\)</span>-perfect secrecy to hold against <em>Victor</em>, not against Peggy</li>
+</ul>
+</div>
+<div class="fragment">
+<p>So here is our plan:</p>
+<ol type="1">
+<li>Peggy (who knows <span class="math inline">\(x\)</span> and <span class="math inline">\(w\)</span>) acts as all computing servers, and executes the MPC protocol</li>
+<li>Peggy provides shares <span class="math inline">\(y_1, y_2, \ldots, y_n\)</span> to Victor</li>
+<li>Victor reconstructs <span class="math inline">\(y = C(x, w)\)</span> and he chooses to <strong>Accept</strong> the proof if <span class="math inline">\(y\)</span> = <code>true</code></li>
+</ol>
+<p>Note that we have removed the need for the MPC computing servers to send data over a network, since they are all running “in Peggy’s head.”</p>
+</div>
+<div class="fragment">
+<p><strong>Interactive question.</strong> Is this a valid zero knowledge proof? (Hint: the plan does satisfy completeness.) <!-- So you should think about soundness and zero knowledgeness. --></p>
+<ol type="A">
+<li>Yes, it satisfies soundness and zero knowledgeness</li>
+<li>No, because Peggy can break soundness</li>
+<li>No, because Victor can break zero knowledgeness</li>
+</ol>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. This plan satisfies zero-knowledgeness, but it does not satisfy soundness if Peggy is malicious.</p>
+<ul>
+<li>Right now, there is nothing that forces Peggy to execute an MPC protocol at all; she could just create shares of the boolean value <code>true</code> and send them to Victor</li>
+<li>We need something to <strong>bind</strong> the shares <span class="math inline">\(y_1, y_2, \ldots, y_n\)</span> to the execution of the MPC protocol</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="another-insight" class="level3">
+<h3 class="anchored" data-anchor-id="another-insight">Another insight</h3>
+<p>To fix this construction, we use a <strong>message commitment</strong> to bind Peggy’s final responses.</p>
+<div class="fragment">
+<p>In more detail, we require Peggy to commit to the <strong>view</strong> of each of the MPC compute servers that contains:</p>
+<ul>
+<li>The server’s shares of the inputs (<span class="math inline">\(x\)</span> and <span class="math inline">\(w\)</span>) and output (<span class="math inline">\(y\)</span>)</li>
+<li>All messages this server sends and receives throughout the execution of the MPC protocol</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-mpcith.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>MPC-in-the-head (source: <a href="https://blog.trailofbits.com/2020/12/14/reverie-an-optimized-zero-knowledge-proof-system/">Trail of Bits blog</a>)</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p>So here is the new zero knowledge proof that Peggy and Victor can conduct, with changes from the previous version in italics.</p>
+</div>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li><p>Peggy is the data owner (she knows <span class="math inline">\(w\)</span>). She acts as all computing servers, executes the MPC protocol, <em>and commits to each message sent by some party <span class="math inline">\(i\)</span> to some party <span class="math inline">\(j\)</span>. Note that there are a total of <span class="math inline">\(n \choose 2\)</span> pairwise communication channels</em>.</p></li>
+<li><p>Peggy provides shares <span class="math inline">\(y_1, y_2, \ldots, y_n\)</span> to Victor.</p></li>
+<li><p><em>Victor challenges Peggy to open the state of <span class="math inline">\(t\)</span> servers. If Victor selects to open party <span class="math inline">\(i\)</span>, then Peggy must decommit all messages sent or received by <span class="math inline">\(i\)</span>. Then, Victor verifies that all of their work was honestly performed and that party <span class="math inline">\(i\)</span> reaches a final result of <span class="math inline">\(y_i\)</span>. If any of these checks fail, he</em> <strong>Rejects</strong> <em>the proof</em>.</p></li>
+<li><p>Victor reconstructs <span class="math inline">\(y = C(x, w)\)</span> and he chooses to <strong>Accept</strong> the proof if <span class="math inline">\(y\)</span> = <code>true</code></p></li>
+</ol>
+</div>
+<div class="fragment">
+<p><strong>Interactive question.</strong> Is this a valid zero knowledge proof? (Hint: completeness is still satisfied.) <!-- So you should think about soundness and zero knowledgeness. --></p>
+<ol type="A">
+<li>Yes, it satisfies soundness and zero knowledgeness</li>
+<li>No, because Peggy can break soundness</li>
+<li>No, because Victor can break zero knowledgeness</li>
+</ol>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. Yes! This construction is called “<strong>MPC-in-the-head</strong>,” because Peggy runs all of the computing servers herself rather than outsourcing it to external cloud providers. The only messages that are actually sent over the Internet are the 3 rounds of communication between Peggy and Victor.</p>
+</div>
+<hr>
+</section>
+<section id="security-analysis-1" class="level3">
+<h3 class="anchored" data-anchor-id="security-analysis-1">Security analysis</h3>
+<div id="thm-mpcith" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 21.2</strong></span> The MPC-in-the-head construction achieves all of the requirements of a ZK proof. <!-- completeness, soundness, and the zero knowledgeness property --></p>
+</div>
+<p>Let’s see why.</p>
+<div class="fragment">
+<p><strong>Completeness</strong> is true for the same reasons as before! <!-- Let me quote what we said earlier when Peggy and Victor were outsourcing the MPC computation to the outsourced servers.
+> Completeness says that if everyone is honest, then valid statements will be accepted. This follows from the correctness of the MPC protocol: if the statement $x$ is true and Peggy has a valid witness $w$, then the outsourced servers will jointly calculate $y = C(x, w)$ correctly and give shares of $y$ to Victor.
+--> Even if Peggy runs all of the compute servers herself, as long as she is honest then everything we discussed earlier is still true.</p>
+</div>
+<div class="fragment">
+<p><strong>Zero knowledgeness</strong> also holds for similar reasons as before. Let me quote our analysis from earlier today, when the MPC computation was outsourced to external cloud providers.</p>
+<blockquote class="blockquote">
+<p>Zero knowledgeness… follows from the <span class="math inline">\(t\)</span>-perfect secrecy of the underlying MPC protocol. Even if Victor is colluding with up to <span class="math inline">\(t\)</span> of the outsourced servers, those shares alone are insufficient to learn anything about the witness <span class="math inline">\(w\)</span>, or anything else.</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>In this new construction, Victor <strong>is</strong> colluding with <span class="math inline">\(t\)</span> of the servers… in the sense that Peggy intentionally allows Victor to view the internal state of <span class="math inline">\(t\)</span> servers. Even so, the <span class="math inline">\(t\)</span>-perfect secrecy of the underlying MPC protocol guarantees that viewing only <span class="math inline">\(t\)</span> shares is insufficient to learn anything about any secret data.</p>
+</div>
+<hr>
+<p>We are not going to be so lucky with <strong>soundness</strong>; it is more complicated to think about now.</p>
+<div class="fragment">
+<p>As a reminder, here is what we said before:</p>
+<blockquote class="blockquote">
+<p>Soundness says that if the statement <span class="math inline">\(x\)</span> is false, then Victor will reject the proof. Once again this follows from the correctness of the MPC protocol. If the statement is false, then there is no witness <span class="math inline">\(w\)</span> that will cause <span class="math inline">\(C(x, w)\)</span> = <code>true</code>. So no matter what value <span class="math inline">\(w^*\)</span> that Peggy secret-shares with the outsourced servers, they will correctly compute <span class="math inline">\(C(x, w^*)\)</span> = <code>false</code> and Victor will reject the proof.</p>
+</blockquote>
+<p><strong>Question.</strong> Why doesn’t this analysis work now, in the setting where Peggy runs all of the compute servers?</p>
+</div>
+<div class="fragment">
+<p><em>Answer.</em> The issue is that Peggy can be dishonest, and she controls the MPC computing servers so she can run (some or all <span class="math inline">\(n\)</span> of) them in an actively malicious manner. We have not yet accounted for this possibility, since we started from an MPC protocol that is only secure against a passive eavesdropper Eve. <!-- But Peggy can be malicious and make all $n$ computing servers deviate from the MPC protocol. --></p>
+</div>
+<div class="fragment">
+<p>Here is the good news.</p>
+<ul>
+<li><p>If the statement <span class="math inline">\(x\)</span> is false, then in order to run an MPC protocol that results in <span class="math inline">\(y\)</span> = <code>true</code>, then Peggy actually <strong>must</strong> have at least one compute party act in a faulty manner. If they were all honest, the result would be <span class="math inline">\(y\)</span> = <code>false</code> as desired.</p></li>
+<li><p>Victor inspects the state of <span class="math inline">\(t\)</span> of the computing servers, and can verify if they are acting in an honest or faulty manner.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Therefore, if Peggy has constructed a faulty party, then Victor has probability <span class="math inline">\(t/n\)</span> of catching her in this deceit. (And if Peggy ran all servers honestly, then Victor definitely won’t be fooled since the honest answer is <code>false</code>.)</p>
+<p>So: if the statement is false, then Victor is fooled by Peggy with probability at most <span class="math inline">\(\varepsilon = 1 - t/n\)</span>.</p>
+</div>
+<div class="fragment">
+<p>We can reduce the soundness error in the same way as in the <a href="20.html#the-analysis">last lecture</a> – by repeating the protocol many times in parallel.</p>
+<ul>
+<li><p>If we run this procedure <span class="math inline">\(k\)</span> different times (with Peggy executing independent MPC instances each time, i.e., with fresh secret shares of the witness <span class="math inline">\(w\)</span>) then the overall soundness error is <span class="math inline">\(\left( 1 - \frac{t}{n}\right)^k\)</span>.</p></li>
+<li><p>For instance, if we use the replicated secret sharing protocol from <a href="18.html#mpc-against-eve">Lecture 18</a> with <span class="math inline">\(t = 1\)</span> and <span class="math inline">\(n = 3\)</span>, then after <span class="math inline">\(k = 219\)</span> repetitions the overall soundness error becomes smaller than <span class="math inline">\(2^{-128}\)</span>.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>And that’s it! This proof is also a <em>proof of knowledge</em>: that is, it convinces Victor both that the statement is true <em>and</em> that Peggy knows a valid witness <span class="math inline">\(w\)</span>.</p>
+<p>Overall, what we have done today is to show how to convert – or compile – any MPC protocol and commitment scheme into a zero knowledge proof system. This transformation is called the <strong>IKOS compiler</strong>, named after its creators <a href="https://web.cs.ucla.edu/~sahai/work/web/2009%20Publications/SIAM-IKOS-2009.pdf">Ishai, Kushilevitz, Ostrovsky, and Sahai</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-ikos.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>IKOS compiler (source: <a href="https://blog.trailofbits.com/2020/12/14/reverie-an-optimized-zero-knowledge-proof-system/">Trail of Bits blog</a>)</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p>Any proof constructed from the IKOS compiler requires 3 rounds of communication between Peggy and Victor, and the total amount of data sent is about <span class="math inline">\(k\)</span> times <!-- the communication for the underlying MPC protocol, which you should think of as proportional to --> the size of the check program <span class="math inline">\(C\)</span>.</p>
+</div>
+<hr>
+</section>
+</section>
+<section id="non-interactive-proofs" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="non-interactive-proofs"><span class="header-section-number">21.3</span> Non-interactive proofs</h2>
+<!-- from the Fiat-Shamir transform -->
+<p>Next, let’s transform this ZK proof into a 1-round protocol – that is, a <strong>single</strong> message sent by Peggy.</p>
+<!-- This is powerful, because -->
+<div class="incremental">
+<ul class="incremental">
+<li>A non-interactive proof is <em>publicly verifiable</em>: rather than being directed to a single verifier Victor, the whole world can check that Peggy is telling the truth</li>
+<li>A non-interactive proof is <em>transferable</em>: anyone who receives the proof can forward it along to others</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:49%;">
+<p>The key insight here comes from inspecting Victor’s message in round 2 of the protocol. <!-- Note that Victor's message has the following properties: --></p>
+<ul>
+<li>It is a uniformly random selection of which compute server views to open <!-- Whereas Peggy's messages have lots of structure (i.e., commitments, or views of parties), Victor's messages have essentially no structure. --></li>
+<li>It is stateless: Victor does not keep anything secret from Peggy after making his selection</li>
+</ul>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-mpcith.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>MPC-in-the-head (source: <a href="https://blog.trailofbits.com/2020/12/14/reverie-an-optimized-zero-knowledge-proof-system/">Trail of Bits blog</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>As a result, Victor’s algorithm is so simple that we would like to ask Peggy to perform this action on Victor’s behalf. This would eliminate Victor’s need to interact in the ZK proof at all; he only needs to perform the final verification step at the end.</p>
+<p><strong>Question.</strong> What could go wrong if we ask Peggy to create the challenge (of which servers to open) rather than Victor?</p>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. The concern is that Peggy could choose the challenges dishonestly, rather than randomly.</p>
+<ul>
+<li><p>Specifically, Peggy might have executed some of the MPC servers in a dishonest manner. If we allow Peggy to control which servers are opened, then she might choose always to avoid the dishonest servers so that she is never caught in a lie.</p></li>
+<li><p>So: we want Peggy to select the challenge uniformly at random, but in a way that is outside her control to tamper with.</p></li>
+</ul>
+</div>
+<hr>
+<section id="the-fiat-shamir-transform" class="level3">
+<h3 class="anchored" data-anchor-id="the-fiat-shamir-transform">The Fiat-Shamir transform</h3>
+<p>Amos Fiat and Adi Shamir came up with a clever way to do this: use a cryptographic hash function!</p>
+<div class="fragment">
+<ul>
+<li>Recall that one strong assumption we can make about a hash function <span class="math inline">\(H\)</span> is that it acts like a <em>random oracle</em>, i.e., as if it is a randomly-generated truth table <!--
+> If an adversary [Mallory] has not explicitly queried the oracle on some point $x$, then the value of $H(x)$ is completely random... at least as far as [Mallory] is concerned.
+>
+> – Jon Katz and Yehuda Lindell, _Introduction to Modern Cryptography_
+--></li>
+<li>In the <strong>Fiat-Shamir transform</strong>, prover Peggy is told to compute Victor’s challenge by calculating a cryptographic hash function over the statement <span class="math inline">\(x\)</span> and her own first message</li>
+</ul>
+</div>
+<!-- Hence, Peggy's own commitments end up selecting the challenge message, but in a way that is difficult for her to predict or control. -->
+<div class="fragment">
+<p>In detail, Peggy performs the following:</p>
+<ul>
+<li>Run the MPC servers and form commitments <span class="math inline">\(\vec{c}\)</span> to all of the views.</li>
+<li>Compute <span class="math inline">\(r = H(x, \vec{c})\)</span> and treat this random value as Victor’s challenge.</li>
+<li>Open the corresponding views in response to Victor’s challenge.</li>
+<li>Send <em>everything</em> to Victor in one round of communication.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>This construction can be proved to satisfy all of the ZK properties, although I will not show that here.</p>
+<p>One advantage of a non-interactive zero knowledge proof is that we can post it to a blockchain, in order to convince the whole world that (for instance) a financial transaction is sound. We will discuss ZK in the context of blockchains next time.</p>
+</div>
+<hr>
 <!--
-### Announcements
+### An aside: From ZK to digital signatures
 
-Complete course evaluation!
+When they proposed this transformation, Fiat and Shamir were not trying to to build non-interactive ZK. Instead, their goal was to build digital signatures!
 
-- Please pick up your card
-- Wed 11/11 at 8pm: Homework 7 due ([NIST beacon](https://beacon.nist.gov/beacon/2.0/pulse/time/previous/1794409200001))
-- Fri 11/13: Lab 11 on [EKR sections 1.2--1.3](https://securecomputation.org/docs/pragmaticmpc.pdf) and [NBFMG section 4.3](https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf)
-- Mon 11/16: Exam 3
-- Fri 11/20 at 10pm: Exam 2 retries due
-- Mon 11/23 at 8pm: Homework 8 due
+If you think about it, a digital signature is just a special case of a zero knowledge proof.
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.fragment}
+**Definition** of a _digital signature_.
+
+- `KeyGen`: produces keys $sk$ and $pk$
+- `Sign`${}_{sk}(m)$: produces a signature $\sigma$
+- `Verify`${}_{pk}(m, \sigma)$: returns `true` or `false`
+-->
+<!--
+All three operations should be efficiently computable. Moreover, the digital signature must satisfy two requirements: correctness and EU-CMA.
+-->
+<!--
+:::
+:::
+::: {.column width="50%"}
+::: {.fragment}
+**Construction** of a digital signature using a ZK proof.
+:::
+
+::: {.incremental}
+- `KeyGen`: sample $sk$ at random, let $pk = H(sk)$
+- `Sign`${}_{sk}(m)$: create a non-interactive ZK proof $\sigma$ for the statement "I know $sk$ that is the preimage to $pk$, _and_ I approve the message $M$"
+- `Verify`$_{pk}(m, \sigma)$: check the validity of the proof
+:::
+:::
+::::
+
+::: {.fragment}
+As a result, one can build a digital signature scheme using _only a cryptographic hash function $H$_ (and a ZK proof, which using MPC-in-the-head also only needs $H$ to make a message commitment).
+
+In particular, this digital signature does _not_ rely on assumptions about discrete log or factoring!
+:::
+
+::: {.incremental}
+- That's helpful because discrete logs and factoring are known to be breakable if someone ever builds a sufficiently-large _quantum computer_
+- To plan ahead, NIST organized a [post-quantum cryptography competition](https://csrc.nist.gov/projects/post-quantum-cryptography) for the past decade to study and standardize replacements for the current systems that we use for public-key cryptography (the idea that I described above is one of many proposals they considered)
+:::
 
 ---
 
-### Learning outcomes
-
 -->
+</section>
+</section>
+<section id="zk-snarks" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="zk-snarks"><span class="header-section-number">21.4</span> zk-SNARKs</h2>
+<p>Switching gears, for the rest of today’s lecture I will give you a brief glimpse into the cutting-edge of ZK. There has been a substantial amount of work over the past decade to construct <strong>zk-SNARKs</strong>. These are:</p>
+<ul>
+<li><strong>z</strong>ero <strong>k</strong>nowledge</li>
+<li><strong>s</strong>uccinct</li>
+<li><strong>n</strong>on-interactive</li>
+<li><strong>ar</strong>guments of <strong>k</strong>nowledge</li>
+</ul>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>The word “snark” comes from a <a href="https://en.wikipedia.org/wiki/The_Hunting_of_the_Snark">poem by Lewis Carroll</a>, in which several people are hunting a fictional animal that he calls a <em>snark</em>.</p>
+<p>Also: for the purposes of this course, let’s think of the words “proof” and “argument” as synonyms (even though technically they are not).</p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>These proofs are <em>very</em> small, say just a few hundred bytes in size. This is true even if:</p>
+<ul>
+<li>the analysis involves a large volume of data (say, gigabytes or terabytes), and/or</li>
+<li>the analysis itself is computationally intensive (say, a high-performance machine learning algorithm).</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Here are some <a href="https://medium.com/@imolfar/why-and-how-zk-snark-works-1-introduction-the-medium-of-a-proof-d946e931160">potential applications of zk-SNARKs</a>:</p>
+<ul>
+<li>A bank can prove that from all of their transactions over the past year, they did not transact with some entity <span class="math inline">\(Y\)</span>… but without revealing their full transaction log</li>
+<li>Outsourcing generative AI inference to the cloud, and then validating that the result is correct without redoing the work yourself</li>
+<li>Building private cryptocurrencies (our task for next lecture)</li>
+</ul>
+</div>
+<hr>
+<section id="why-this-is-hard" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-is-hard">Why this is hard</h3>
+<p>Let me give you a glimpse into how zk-SNARKs are built. The main challenge is to provide <strong>succinctness</strong> and <strong>soundness</strong> together. (Adding <em>zero knowledgeness</em> on top of this is the easier part.)</p>
+<div class="fragment">
+<p>As a starting point: let’s think about what you might do to verify a computation done by someone else, if ZK and succinctness were <em>not</em> needed. Here is one approach:</p>
+<ul>
+<li>When the untrusted prover performs the computation, you can also ask them to write down their work at each step</li>
+<li>After they are done, you can review all of their work and check that they have done it correctly</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Example.</strong> Suppose that you outsource to the cloud the act of calculating <span class="math inline">\(2^{20}\)</span>. For now, let’s pretend that the only way to calculate this number is to multiply the number <span class="math inline">\(2\)</span> a total of <span class="math inline">\(20\)</span> times.</p>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>Suppose the cloud messes up in one step of the calculation, and here is the work that they show you.</li>
+<li>Rather than calculating <span class="math inline">\(8192 \times 2 = 16,384\)</span> the cloud instead produces the cell <span class="math inline">\(15,625\)</span>.</li>
+<li>As a consequence, the cloud tells you that <span class="math inline">\(2^{20} = 1\)</span> million.</li>
+<li>If you see the entire working state of the cloud computer, then you can catch this bug!</li>
+</ul>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:45%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-transcript.png" class="img-fluid figure-img" width="350"></p>
+<figcaption>Transcript of an erroneous computation (source: <a href="https://vitalik.ca/general/2021/01/26/snarks.html">Vitalik Buterin’s blog</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Question.</strong> If the cloud can only send you a small amount of data, of your choice, then what should you request? (Asking for just part of the working state will not work, as the cloud could lie elsewhere.)</p>
+</div>
+<div class="fragment">
+<p>What you need is some way to <em>bind together</em> all of the cloud’s working state <span class="math inline">\(1, 2, 4, 8, \ldots\)</span> into some object that is:</p>
+<ul>
+<li>Succinct, but also</li>
+<li>Brittle, in the sense that if you tamper with even a single number then the object will be wildly different most of the time.</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="why-this-is-possible" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-is-possible">Why this is possible</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>One mathematical object with this property is <strong>polynomials</strong>. They have the property that if you change a polynomial at even one point, then you end up changing it at <em>nearly every point</em>.</p>
+<p>Or in other words:</p>
+<blockquote class="blockquote">
+<p>Two different polynomials <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, each of degree <span class="math inline">\(d\)</span>, intersect in at most <span class="math inline">\(d\)</span> points.</p>
+</blockquote>
+</div><div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-polynomial.png" class="img-fluid figure-img" width="400"></p>
+<figcaption>Two polynomials (source: <a href="https://medium.com/@imolfar/why-and-how-zk-snark-works-1-introduction-the-medium-of-a-proof-d946e931160">Why and How zk-SNARK Works</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Does this solve the problem?</p>
+<ul>
+<li>The bad news: polynomials are not succinct. To describe a polynomial of a large degree <span class="math inline">\(d\)</span>, you need to write <span class="math inline">\(d+1\)</span> coefficients.</li>
+<li>The good news: <strong>polynomial commitments</strong> are succinct. These are a special kind of message commitment that allow Peggy to put a polynomial <span class="math inline">\(P\)</span> in a (digital) envelope, and then open <span class="math inline">\(P\)</span> at points of Victor’s choosing.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Amazingly, it is possible to transform the action of “verifying an arbitrary program outsourced to the cloud” into “verifying some polynomial arithmetic.” This is what modern ZK proofs do!</p>
+</div>
+<div class="fragment">
+<p>The math of zk-SNARKs is complicated, and we will not cover it in this course. The most important things to remember are that:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Creating a zk-SNARK is mathematically possible! I can send you a <strong>short</strong> message <!-- (think: a few hundred bytes of data) --> that will convince you that I performed a data science analysis correctly.</li>
+<li>There are ZK computer programs that handle all this math for you, behind the scenes.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>For more details on the “moon math” of polynomial commitments and rank-1 constraint systems, read <a href="https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649">this blog post</a> by Vitalik Buterin, the creator of Ethereum.</p>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

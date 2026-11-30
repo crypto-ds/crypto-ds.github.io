@@ -373,7 +373,7 @@ window.Quarto = {
   <li><a href="#mpc-against-eve" id="toc-mpc-against-eve" class="nav-link" data-scroll-target="#mpc-against-eve"><span class="header-section-number">18.4</span> MPC against Eve</a>
   <ul class="collapse">
   <li><a href="#mpc-of-addition-3" id="toc-mpc-of-addition-3" class="nav-link" data-scroll-target="#mpc-of-addition-3">MPC of addition</a></li>
-  <li><a href="#mpc-of-linear-functions" id="toc-mpc-of-linear-functions" class="nav-link" data-scroll-target="#mpc-of-linear-functions">MPC of linear functions</a></li>
+  <li><a href="#mpc-of-linear-transformations" id="toc-mpc-of-linear-transformations" class="nav-link" data-scroll-target="#mpc-of-linear-transformations">MPC of linear transformations</a></li>
   <li><a href="#mpc-of-multiplication" id="toc-mpc-of-multiplication" class="nav-link" data-scroll-target="#mpc-of-multiplication">MPC of multiplication</a></li>
   <li><a href="#replicated-secret-sharing" id="toc-replicated-secret-sharing" class="nav-link" data-scroll-target="#replicated-secret-sharing">Replicated secret sharing</a></li>
   <li><a href="#mpc-of-everything" id="toc-mpc-of-everything" class="nav-link" data-scroll-target="#mpc-of-everything">MPC of everything</a></li>
@@ -803,9 +803,10 @@ window.Quarto = {
 </div>
 <hr>
 </section>
-<section id="mpc-of-linear-functions" class="level3">
-<h3 class="anchored" data-anchor-id="mpc-of-linear-functions">MPC of linear functions</h3>
-<p>The BWWC idea easily extends to cover all <em>linear</em> functions (in the sense of linear algebra).</p>
+<section id="mpc-of-linear-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="mpc-of-linear-transformations">MPC of linear transformations</h3>
+<p>The BWWC idea easily extends to cover all <em>linear</em> transformations, in the sense of linear algebra. Recall that a linear transformation <span class="math inline">\(L\)</span> preserves addition of unknown variables and scalar multiplication with a known constant: <span class="math display">\[L(c_1 x_1 + c_2 x_2) = c_1 L(x_1) + c_2 L(x_2).\]</span> Affine transformations are easily supported too.</p>
+<!-- TODO: fix the fact that $c$ represents a scalar above and a hidden variable below -->
 <div class="incremental">
 <ul class="incremental">
 <li>For instance, rather than calculating <span class="math inline">\(a + b + c\)</span>, suppose that we actually wanted to compute <span class="math inline">\(2a + 3b - c + 10\)</span></li>
