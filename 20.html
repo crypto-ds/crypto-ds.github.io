@@ -1004,14 +1004,14 @@ Permuted
 </div>
 </div>
 <div class="fragment">
-<p><strong>Step 3.</strong> Victor requests that Peggy do one of the following.</p>
+<p><strong>Step 3.</strong> Victor issues a challenge for Peggy to do one of the following.</p>
 <ul>
 <li>Open all 9 commitments on a row of Victor’s choice.</li>
 <li>Open all 9 commitments on a column of Victor’s choice.</li>
 <li>Open all 9 commitments on a grid of Victor’s choice.</li>
 <li>Open all of the public (yellow) values and share the permutation <span class="math inline">\(M\)</span> that links the original puzzle with the permuted puzzle.</li>
 </ul>
-<p>Note that there are a total of 28 possible actions that Victor can request here.</p>
+<p>Note that there are a total of 28 possible challenges that Victor can issue here.</p>
 </div>
 <div class="fragment">
 <p><strong>Step 4.</strong> Peggy performs the requested action by opening the commitments to the relevant cells, but no others. Victor then checks that the commitments satisfy the desired property.</p>
@@ -1027,7 +1027,7 @@ Permuted
 <h3 class="anchored" data-anchor-id="the-analysis">The analysis</h3>
 <p>Does this proof satisfy the three criteria of a zero knowledge proof? Let’s check.</p>
 <div class="fragment">
-<p><strong>Completeness</strong> is the easiest requirement to think about. If Peggy is telling the truth, then her permuted and committed Sudoku puzzle will be correct. Hence, it will satisfy any of the 28 actions that an honest Victor could request.</p>
+<p><strong>Completeness</strong> is the easiest requirement to think about. If Peggy is telling the truth, then her permuted and committed Sudoku puzzle will be correct. Hence, it will satisfy any of the 28 challenges that an honest Victor can issue.</p>
 </div>
 <div class="fragment">
 <p><strong>Soundness</strong> is a bit more complicated to reason about. Remember that soundness is about catching a malicious prover.</p>
@@ -1136,9 +1136,9 @@ output: <em>Accept</em> or <em>Reject</em>
 <div class="fragment">
 <p>To make this claim rigorous, let’s change the protocol slightly by adding a new round of interaction at the start of the zero knowledge proof.</p>
 <ol type="1">
-<li><em>Victor commits to his choice of action in step 3 below</em>.</li>
-<li>Peggy creates a random new puzzle, and she sends all 81 commitments to the permuted puzzle to Victor.</li>
-<li>Victor <em>opens his commitment from step 1 and</em> requests that Peggy do one of 28 specified actions.</li>
+<li><em>Victor commits to his choice of action in step 3 below</em>, and Peggy creates a random new puzzle and its solution.</li>
+<li>Peggy commits to each cell of the permuted puzzle. She sends all 81 commitments to Victor.</li>
+<li>Victor <em>opens his commitment from step 1 and</em> challenges Peggy to do one of 28 specified actions.</li>
 <li>Peggy performs the requested action by opening the commitments to the relevant cells. Victor checks that they satisfy the desired property.</li>
 </ol>
 </div>
