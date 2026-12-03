@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -323,8 +352,33 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#announcements" id="toc-announcements" class="nav-link active" data-scroll-target="#announcements">Announcements</a></li>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link" data-scroll-target="#learning-outcomes">Learning outcomes</a></li>
+  <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review">Review</a></li>
+  <li><a href="#the-challenge-of-pseudonymity" id="toc-the-challenge-of-pseudonymity" class="nav-link" data-scroll-target="#the-challenge-of-pseudonymity"><span class="header-section-number">22.1</span> The challenge of pseudonymity</a></li>
+  <li><a href="#the-zcash-cryptocurrency" id="toc-the-zcash-cryptocurrency" class="nav-link" data-scroll-target="#the-zcash-cryptocurrency"><span class="header-section-number">22.2</span> The Zcash cryptocurrency</a>
+  <ul class="collapse">
+  <li><a href="#two-kinds-of-addresses" id="toc-two-kinds-of-addresses" class="nav-link" data-scroll-target="#two-kinds-of-addresses">Two kinds of addresses</a></li>
+  <li><a href="#inspecting-zcash-transactions" id="toc-inspecting-zcash-transactions" class="nav-link" data-scroll-target="#inspecting-zcash-transactions">Inspecting Zcash transactions</a></li>
+  </ul></li>
+  <li><a href="#how-zcash-private-transactions-work" id="toc-how-zcash-private-transactions-work" class="nav-link" data-scroll-target="#how-zcash-private-transactions-work"><span class="header-section-number">22.3</span> How Zcash private transactions work</a>
+  <ul class="collapse">
+  <li><a href="#utxo-table" id="toc-utxo-table" class="nav-link" data-scroll-target="#utxo-table">UTXO table</a></li>
+  <li><a href="#adding-zk" id="toc-adding-zk" class="nav-link" data-scroll-target="#adding-zk">Adding ZK</a></li>
+  </ul></li>
+  <li><a href="#interactivity-vs-transferrability-of-zk-proofs" id="toc-interactivity-vs-transferrability-of-zk-proofs" class="nav-link" data-scroll-target="#interactivity-vs-transferrability-of-zk-proofs"><span class="header-section-number">22.4</span> Interactivity vs transferrability of ZK proofs</a></li>
+  <li><a href="#recursive-proofs" id="toc-recursive-proofs" class="nav-link" data-scroll-target="#recursive-proofs"><span class="header-section-number">22.5</span> Recursive Proofs</a>
+  <ul class="collapse">
+  <li><a href="#mina-cryptocurrency" id="toc-mina-cryptocurrency" class="nav-link" data-scroll-target="#mina-cryptocurrency">Mina cryptocurrency</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -349,24 +403,594 @@ ul.task-list li input[type="checkbox"] {
 
 
 <hr>
-<p>To appear</p>
+<section id="announcements" class="level3">
+<h3 class="anchored" data-anchor-id="announcements">Announcements</h3>
+<ul>
+<li>Please pick up your card</li>
+<li>Lab 13 with two blog posts to read: <a href="https://blog.cryptographyengineering.com/2014/11/27/zero-knowledge-proofs-illustrated-primer/">Green on ZK</a> and <a href="https://decentralizedthoughts.github.io/2020-12-08-a-simple-and-succinct-zero-knowledge-proof/">Abraham-Tomescu on succinct ZK</a></li>
+<li>Exam 3 retries are due on <strong>Monday, Dec 7 at 10pm</strong></li>
+<li>Homework 9 is due on <em>Tuesday, Dec 8</em> with a grace period until <strong>Thursday, Dec 10 at 10pm</strong></li>
+</ul>
+<!-- TODO: say something about final exam structure -->
+<hr>
+</section>
+<section id="learning-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="learning-outcomes">Learning outcomes</h3>
+<p>By the end of today’s lecture, you will learn:</p>
+<ul>
+<li>The difference between pseudonymous and anonymous financial payments</li>
+<li>How Zcash uses zero knowledge proofs to build “shielded transactions” that hide the sender, receiver, and amount of a transaction</li>
+<li>How Mina uses recursive zero knowledge proofs to design a succinct blockchain</li>
+</ul>
+<hr>
+</section>
+<section id="review" class="level3">
+<h3 class="anchored" data-anchor-id="review">Review</h3>
+<p>The goal of this course is to teach you how to <strong>think from an adversarial perspective</strong>, and to learn how cryptography can be used to <strong>build secure and trustworthy data science systems</strong> that:</p>
+<div class="incremental">
+<ul class="incremental">
+<li>Reduce the level of trust required in other entities</li>
+<li>Understand exactly what you are trusting other entities to do (i.e., how things could go wrong, and what needs to happen for a bad outcome to occur)</li>
+<li>Verify that trusted entities are acting correctly</li>
+<li>Have free will to change which entities you trust, and for what purposes</li>
+</ul>
+</div>
+<div class="fragment">
+<p>This course covers four fundamental topics.</p>
+</div>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li><p><em>Protecting data integrity</em>: authenticating data and its sender over the Internet, without needing to rely on intermediaries (like Internet service providers) <!-- scientific tools include: hash functions, commitments, MACs, digital signatures --></p></li>
+<li><p><em>Protecting data availability</em>: building consensus in data and financial transactions, without needing to rely on intermediaries (like banks or social media websites) <!-- scientific tools include: blockchains, Byzantine broadcast --></p></li>
+<li><p><em>Protecting data confidentiality</em>: sharing data only with specific people on the Internet, without needing to give your data to intermediaries (like big tech companies) <!-- scientific tools include: authenticated encryption, key ratcheting --></p></li>
+<li><p><em>Protecting data science</em>: performing and verifying data analysis, without sharing your data with any intermediaries (like cloud providers or auditors) <!-- scientific tools include: MPC, ZK --></p></li>
+</ol>
+</div>
+<div class="fragment">
+<p>The cryptographic tools studied in this course allow for data-driven decision making, without the need to place blind trust in another company or person.</p>
+</div>
+<div class="fragment">
+<p>So far we have studied each of these scientific tools in isolation. For the last few classes of this semester, I want to look at:</p>
+<ul>
+<li>what happens <em>when we combine them together</em> to build really powerful data science tools, and</li>
+<li>the impact that cryptography can have on society (in both good and bad ways)</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="the-challenge-of-pseudonymity" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="the-challenge-of-pseudonymity"><span class="header-section-number">22.1</span> The challenge of pseudonymity</h2>
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><em>Do</em> <strong>not</strong> <em>invest in cryptocurrencies</em>! It is a great way to <strong>lose</strong> money.</p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Recall that Bitcoin transactions are “pseudonymous.”</p>
+<ul>
+<li>Alice and Bob never have to write their names on the blockchain</li>
+<li>But their transaction history is public to the world, and that might be used to identify them</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Even if <em>the blockchain itself</em> doesn’t reveal the sender and receiver’s identity, it’s entirely possible that people can find out about your transaction in other ways. For instance:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>Perhaps Alice reuses the same public key with many people. Now Mallory can track Alice’s other transactions.</p></li>
+<li><p>Perhaps Mallory watches over Alice’ shoulder as she posts a cryptocurrency transaction to buy coffee.</p></li>
+<li><p>Perhaps the sender just announces the transaction on the Internet.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-announcement.png" class="img-fluid figure-img" width="600"></p>
+<figcaption>Source: <a href="https://github.com/ZcashFoundation/GrantProposals-2018Q2/issues/36">Zcash Foundation</a></figcaption>
+</figure>
+</div></li>
+<li><p>Perhaps the amount of the transaction is so large that only a few people or organizations in the world could even produce it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-large-tx.png" class="img-fluid figure-img" width="600"></p>
+<figcaption>Source: <a href="https://mempool.space/tx/80f4c71605a220a7e7c22ba46eaf6687f1748034918409297235f197176922c1">Bitcoin transaction 80f4c71605a220a7e7c22ba46eaf6687f1748034918409297235f197176922c1</a></figcaption>
+</figure>
+</div></li>
+<li><p>Perhaps Mallory is smart enough to connect many transactions on the blockchain together.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Interactive question.</strong> Consider this transaction posted not long after the previous one. Which of the two destination addresses do you think is the <em>change address</em> that is returning money back to the original sender?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-large-tx-followup.png" class="img-fluid figure-img" width="600"></p>
+<figcaption>Source: <a href="https://mempool.space/tx/88ebf4c7dcfe35114bc0908691a5c990623bd77dc5eed8927636f2fbb321d9f5">Bitcoin transaction 88ebf4c7dcfe35114bc0908691a5c990623bd77dc5eed8927636f2fbb321d9f5</a></figcaption>
+</figure>
+</div>
+<ol type="A">
+<li>Output #1 returns money to the original sender</li>
+<li>Output #2 returns money to the original sender</li>
+</ol>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:39%;">
+<p>A clever Mallory might be able to perform these kinds of linking attacks in order to connect <em>many</em> transactions on the blockchain.</p>
+<p>This <a href="https://www.wired.com/story/27-year-old-codebreaker-busted-myth-bitcoins-anonymity/"><em>Wired</em> magazine article</a> describes research by Prof.&nbsp;Sarah Meiklejohn (now at University College London) to connect many Bitcoin transactions in 2013.</p>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:59%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-pseudonymity.jpg" class="img-fluid figure-img" width="600"></p>
+<figcaption>Source: <a href="https://www.wired.com/story/27-year-old-codebreaker-busted-myth-bitcoins-anonymity/">Wired</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="the-zcash-cryptocurrency" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="the-zcash-cryptocurrency"><span class="header-section-number">22.2</span> The Zcash cryptocurrency</h2>
+<p>Bitcoin achieved its goal of a secure, decentralized ledger through <strong>replication</strong> – that is, making every financial transaction public to the world.</p>
 <!--
-### Announcements
+- The blockchain is stored in so many places that it would be effectively impossible for all of us to "forget" a transaction.
+- Its proof-of-work puzzle ensures that we won't be fooled into undoing a transaction.
 
-- Please pick up your card
-- Wed 11/11 at 8pm: Homework 7 due ([NIST beacon](https://beacon.nist.gov/beacon/2.0/pulse/time/previous/1794409200001))
-- Fri 11/13: Lab 11 on [EKR sections 1.2--1.3](https://securecomputation.org/docs/pragmaticmpc.pdf) and [NBFMG section 4.3](https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf)
-- Mon 11/16: Exam 3
-- Fri 11/20 at 10pm: Exam 2 retries due
-- Mon 11/23 at 8pm: Homework 8 due
-
----
-
-### Learning outcomes
-
+In other words, Bitcoin achieves strong integrity and availability. But it does so at the expense of confidentiality.
 -->
+<ul>
+<li>In other words, Bitcoin achieves strong integrity and availability</li>
+<li>But it does so at the expense of confidentiality</li>
+</ul>
+<div class="fragment">
+<p>The problems of <em>establishing consensus</em> and <em>preventing double spending</em> are indeed hard, and we spent several lectures discussing them. But do they require the whole world to know exactly when and where you buy coffee in the morning? <!-- One problem doesn't seem related to the other. --></p>
+</div>
+<div class="fragment">
+<p>Today, let’s explore how to use zero knowledge proofs in order to design new cryptocurrencies that provide <strong>anonymous payments</strong>.</p>
+</div>
+<div class="fragment">
+<p>We will start by talking about <a href="https://zips.z.cash/protocol/protocol.pdf">Zcash</a>, which is based on the following papers:</p>
+<ul>
+<li><a href="https://sites.cs.ucsb.edu/~rich/class/cs293b-cloud/papers/zerocoin.pdf">Zerocoin</a> by Ian Miers, Christina Garman, Matthew Green, and Aviel Rubin</li>
+<li><a href="https://eprint.iacr.org/2014/349.pdf">Zerocash</a> by Eli Ben-Sasson, Alessandro Chiesa, Christina Garman, Matthew Green, Ian Miers, Eran Tromer, and Madars Virza</li>
+</ul>
+</div>
+<hr>
+<section id="two-kinds-of-addresses" class="level3">
+<h3 class="anchored" data-anchor-id="two-kinds-of-addresses">Two kinds of addresses</h3>
+<p>Recall that in Bitcoin, you must maintain a <em>secret key</em>, from which you can derive a <em>public key</em>. As the name suggests, a public key <strong>can</strong> be posted to the world – it is safe to do so, in the sense that nobody will be able to calculate your secret key from it, so your coins are safe.</p>
+<div class="fragment">
+<p>But just because you <strong>can</strong> publish a public key, doesn’t mean that you <strong>have</strong> to do so.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>In Bitcoin, the hash of each public key is immediately posted to the ledger, and the real public key is posted whenever you want to spend a transaction. That’s why we see them on <a href="https://mempool.space">mempool.space</a>.</li>
+<li>But publishing your public key can lead to de-anonymization attacks, where others can figure out which real-world people correspond to which alphanumeric sequence of keys. <!-- We will talk more about this next week. ![Bitcoin transaction](images/08-transaction.png){width=600} --></li>
+</ul>
+</div>
+<div class="fragment">
+<p>By contrast, the Zcash currency has two kinds of addresses:</p>
+<ul>
+<li><strong>Transparent addresses</strong>, which work exactly like Bitcoin does</li>
+<li><strong>Shielded addresses</strong>, which are new and different</li>
+</ul>
+</div>
+<div class="fragment">
+<p>If you and your friends only ever used <strong>transparent addresses</strong> in Zcash, everything would look basically the same as it does in Bitcoin.</p>
+<ul>
+<li>You can send money to your friends by digitally signing a transaction to pay their addresses</li>
+<li>You can download the entire blockchain of all transactions that everyone has ever sent using transparent addresses</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:80%;">
+<p>There’s only one thing that might look a bit different to you: there is one account that stores an incredibly large amount of money in it.</p>
+<ul>
+<li>Upon closer inspection, actually there are a large number of transactions that take money into and out of that wallet</li>
+<li>Even stranger, there are some weird transactions posted to the blockchain that you cannot decipher</li>
+</ul>
+</div><div class="column" style="width:20%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-moneybag.png" class="img-fluid figure-img" width="200"></p>
+<figcaption>Giant address</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>That’s because the big pool of money is actually the sum total of all <strong>shielded accounts</strong>. Anyone with a shielded account can move some (but not all!) of the money in the pool.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-zcash-types.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Four types of ZCash addresses (source: <a href="https://electriccoin.co/blog/anatomy-of-zcash/">Anatomy of A Zcash Transaction</a>)</figcaption>
+</figure>
+</div>
+</div>
+<hr>
+</section>
+<section id="inspecting-zcash-transactions" class="level3">
+<h3 class="anchored" data-anchor-id="inspecting-zcash-transactions">Inspecting Zcash transactions</h3>
+<p>Let’s look at a transaction between two shielded accounts.</p>
+<ul>
+<li>It has a transaction id, as normal, but the identity of the sender + recipient accounts is concealed</li>
+<li>From the perspective of the public blockchain, no money has moved! It stayed in the money bag… except for 0.0001 Zcash, which goes from the money bag to the miner as the transaction fee</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-private-tx.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Private transaction between two shielded accounts (source: <a href="https://blockchair.com/zcash/transaction/35f6674a1691f21aff6a3819467dbba82aaebf061d50c6ac55f39fbeae73b9a6">Blockchair</a>)</figcaption>
+</figure>
+</div>
+<div class="fragment">
+<p>Here is a transaction that sends money from the giant shielded money bag to a “normal” public account.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-deshielding-tx.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Deshielding transaction from a shielded account to a transparent one (source: <a href="https://blockchair.com/zcash/transaction/67c456af8cd1d95a9bb786b2548a242436a520ba7807fb251a7df5df4c379099">Blockchair</a>)</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Public addresses on Zcash always begin with the letter <code>t</code>. Shielded accounts begin with the letter <code>z</code>, but we cannot see the shielded address on the public blockchain; only the account owner would see that.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="how-zcash-private-transactions-work" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="how-zcash-private-transactions-work"><span class="header-section-number">22.3</span> How Zcash private transactions work</h2>
+<p>[<em>Acknowledgment</em>: This portion of the lecture notes is derived from the blog post <a href="https://electriccoin.co/blog/zcash-private-transactions/">Electric Coin Company: How Transactions Between Shielded Addresses Work</a>.]</p>
+<p>In order to explain the transactions between shielded addresses, it is helpful to recall how transactions between transparent, Bitcoin-like addresses work. (To simplify the explanation, I will ignore the scripting language and suppose that a transaction only contains a digital signature.)</p>
+<hr>
+<section id="utxo-table" class="level3">
+<h3 class="anchored" data-anchor-id="utxo-table">UTXO table</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>Recall that Bitcoin is based on the <strong>unspent transaction</strong> (UTXO) model. For a transaction to be valid:</p>
+<ul>
+<li>The sender must specify a prior transaction in which they received their coins</li>
+<li>The sender cannot send out more coins than they previously received (and the difference goes to the miner as fees)</li>
+</ul>
+</div><div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/08-utxo.ppm" class="img-fluid figure-img" width="350"></p>
+<figcaption>Bitcoin transactions (image source: <a href="https://www.researchgate.net/publication/350479019/figure/fig3/AS:1023126523621376@1620943780846/Concept-of-Unspent-Transaction-Outputs-UTXOs.ppm">researchgate.net</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>In other words, we can think of the blockchain as storing a table of hashed public keys and associated monetary amounts.</p>
+<p>After the first two transactions in the above figure, the table would look something like this.</p>
+</div><div class="column" style="width:30%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Hashed key</th>
+<th style="text-align: left;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">H(pk1)</td>
+<td style="text-align: left;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">H(pk2)</td>
+<td style="text-align: left;">2.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">H(pk3)</td>
+<td style="text-align: left;">0.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Here is the first change that Zcash makes, which on its own is relatively minor.</p>
+<div class="columns">
+<div class="column" style="width:70%;">
+<ul>
+<li>Let’s say that each transaction output has an associated “<em>serial number</em>” <span class="math inline">\(r\)</span>: you can think of this like the serial number on a dollar bill</li>
+<li>The sender of each transaction creates the serial number and sends it privately to the recipient</li>
+</ul>
+</div><div class="column" style="width:30%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Hashed key</th>
+<th style="text-align: left;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">H(pk1, r1)</td>
+<td style="text-align: left;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">H(pk2, r2)</td>
+<td style="text-align: left;">2.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">H(pk3, r3)</td>
+<td style="text-align: left;">0.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>When the third transaction is posted to the blockchain, suppose that the sender posts both a digital signature and the serial numbers of the just-spent coins.</p>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>Afterward, all nodes:</p>
+<ul>
+<li>Check the validity of the digital signature</li>
+<li><em>Check that the serial numbers have never been spent before</em></li>
+<li>Make sure that the outgoing amount is no more than the incoming amount</li>
+</ul>
+<p>If all checks pass, the nodes update their record of the unspent transactions as follows.</p>
+</div><div class="column" style="width:30%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Hashed key</th>
+<th style="text-align: left;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><del>H(pk1, r1)</del></td>
+<td style="text-align: left;"><del>1.5</del></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><del>H(pk2, r2)</del></td>
+<td style="text-align: left;"><del>2.2</del></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">H(pk3, r3)</td>
+<td style="text-align: left;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">H(pk4, r4)</td>
+<td style="text-align: left;">1.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>The nodes also keep a list of spent serial numbers: in this case <code>r1</code> and <code>r2</code>. Because serial numbers are unique, this is a quick way to check that nobody posts the same transaction twice.</p>
+</div>
+<hr>
+</section>
+<section id="adding-zk" class="level3">
+<h3 class="anchored" data-anchor-id="adding-zk">Adding ZK</h3>
+<p>The main idea of Zcash is to:</p>
+<blockquote class="blockquote">
+<p>do the work described above <strong>in zero knowledge</strong>.</p>
+</blockquote>
+<p>Concretely, the parties maintain a hashed version of the above table, so that nobody can read the keys <em>or</em> the amounts.</p>
+<div class="fragment">
+<p>To make the above transaction, the sender posts hashes of the serial numbers <code>H(r1)</code> and <code>H(r2)</code>—which are called <strong>nullifiers</strong> in Zcash-lingo—along with a zero knowledge proof that:</p>
+</div>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li><p>The sender knows values <code>pk1</code> and <code>pk2</code> such that when you hash them together with the serial numbers, the results are the hashed keys <code>H(pk1, r1)</code> and <code>H(pk2, r2)</code> that are being spent.</p></li>
+<li><p>The sender knows the secret keys corresponding to the public keys <code>pk1</code> and <code>pk2</code>. (This is essentially what the digital signature did before… in fact, a signature is a special case of a ZK proof.)</p></li>
+<li><p>These nullifiers have never been used in a previous transaction. This is where the name comes from – posting <code>H(r1)</code> effectively <em>nullifies</em> the coins held by <code>pk1</code> to ensure that they aren’t spent twice.</p></li>
+<li><p>The amount of money being sent to the recipient is less than or equal to the amount in the current account. (That is: the sender is only giving away the part of the giant money bag that it has the right to use.)</p></li>
+</ol>
+</div>
+<div class="fragment">
+<p>The sender creates a non-interactive zk-SNARK and posts it to the blockchain, and everyone verifies it. If so, they add <code>H(r1)</code> and <code>H(r2)</code> to their nullifier set.</p>
+</div>
+<div class="fragment">
+<p>The takeaway here is that:</p>
+<div class="columns">
+<div class="column" style="width:80%;">
+<ul>
+<li>All of the money owned by all shielded accounts is lumped together into one giant account.</li>
+<li>With the correct key material and serial numbers, you have the right to re-assign some of it to belong to someone else. You post a ZK proof to convince the rest of the world that you have this right.</li>
+<li>But: the rest of the world never learns the sender’s keys, receiver’s keys, or the amount transferred!</li>
+</ul>
+</div><div class="column" style="width:20%;">
+<p><img src="images/23-moneybag.png" class="img-fluid" width="200"></p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>The actual Zcash protocol includes many clever tricks to make this process more efficient. For instance: rather than storing a big table of all hashed keys and hashed amounts, instead all of that data is put into a <em>Merkle tree</em>.</p>
+<p>Transactions that move money between shielded and transparent accounts work similarly. In this case, it is publicly visible that the size of the giant account is increasing or decreasing, but nobody knows who has control of the money that just entered or left.</p>
+</div>
+<div class="fragment">
+<p>But there is one unfortunate catch:</p>
+<ul>
+<li>To spend money from a shielded address, the sender needs to create a ZK proof. Part of the statement being proved is that “nobody has ever used this nullifier in any other transaction in the blockchain.”</li>
+<li>So, in order to construct this proof, the sender first needs to download the entire blockchain. (The Zcash blockchain size is currently <a href="https://mainnet.zcashexplorer.app/">over 264 GB</a>.)</li>
+</ul>
+<p>Hence, unlike in Bitcoin, it’s not possible for light clients to spend money just by posting a signature and letting the nodes and miners sort out the details. In some sense, everyone needs to be a full node.</p>
+</div>
+<hr>
+</section>
+</section>
+<section id="interactivity-vs-transferrability-of-zk-proofs" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="interactivity-vs-transferrability-of-zk-proofs"><span class="header-section-number">22.4</span> Interactivity vs transferrability of ZK proofs</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>In the last lecture, we discussed the <em>Fiat-Shamir transform</em>, which was a way to convert an interactive proof into a non-interactive one.</p>
+<p>Recall that this transformation replaced verifier Victor’s random challenge with a challenge that was calculated by the prover using a cryptographic hash function.</p>
+</div><div class="column" style="width:10%;">
+
+</div><div class="column" style="width:45%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-mpcith.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>MPC-in-the-head (source: <a href="https://blog.trailofbits.com/2020/12/14/reverie-an-optimized-zero-knowledge-proof-system/">Trail of Bits blog</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>There is actually a subtle yet important difference between the interactive and non-interactive ZK proofs.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>An interactive zero knowledge proof is <strong>non-transferrable</strong>. Remember when you watched Julie prove in lab that she knew the solution to the Sudoku puzzle. After watching that, you did not learn the solution, and <em>also you did not gain the ability to prove knowledge of the solution to anyone else</em>.</p></li>
+<li><p>By contrast, a non-interactive proof is inherently <strong>transferrable</strong>. If Julie had instead posted a non-interactive ZK proof (say, using <a href="https://eprint.iacr.org/2021/478.pdf">her MPC-in-the-head protocol</a>), <!-- Suppose that I had applied the Fiat-Shamir transform, created a one-shot proof, and posted it on these lecture slides. From such a ZK proof, you again wouldn't learn the solution to the Sudoku puzzle... but this time, you _can_ turn around and hand the proof to someone else. --> <!-- So now the proof doesn't convince the Victor that _Peggy_ knows a solution; it could also have been the case that she has seen it from somebody else.--> then you would not be convinced that <em>she</em> knows the solution to the Sudoku puzzle. It could also have been the case that Julie received the non-interactive proof from somebody else.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Just remember: you always get exactly one of <strong>interactive</strong> or <strong>transferrable</strong>.</p>
+<ul>
+<li>In a cryptocurrency on top of a peer-to-peer gossip network, transferrability is a useful feature to relay the proof across the world!</li>
+<li>But there are times when transferring a proof would be actively bad, such as if you wanted to prove knowledge of a password in order to log into an account.</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="recursive-proofs" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="recursive-proofs"><span class="header-section-number">22.5</span> Recursive Proofs</h2>
+<p><em>If</em> an application allows for a non-interactive (and thus transferrable) proof, then you can do something magical with it. Remember that ZK proofs enable the prover to demonstrate to the world that they possess some information, without the need to broadcast it to the world.</p>
+<div class="fragment">
+<ul>
+<li>Typically the prover wants to hide the underlying information for confidentiality reasons</li>
+<li>But the idea works just as well if the prover simply wants to <em>avoid sending the data</em> for efficiency reasons</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Here’s an intriguing question: if a ZK proof is transferrable, then can we use it as a witness to prove other statements? <!-- what happens if the prover's information itself includes a non-interactive zero knowledge proof that the prover received earlier from someone else?
+--></p>
+</div>
+<hr>
+<p><strong>Interactive question.</strong> Suppose that you have 20 Sudoku puzzles. You ask all of your classmates to solve one Sudoku puzzle and to give you a non-interactive ZK proof that they know the solution.</p>
+<p>Then, you want to post on the internet a non-interactive proof that all 20 Sudoku puzzles are solvable. How can you do this?</p>
+<ol type="A">
+<li>Concatenate all 20 ZK proofs together</li>
+<li>Build a new ZK proof of the statement “I know the solution to all 20 Sudoku puzzles”</li>
+<li>Build a new ZK proof of the statement “I have in my possession valid non-interactive ZK proofs of all 20 Sudoku puzzles”</li>
+</ol>
+<div class="fragment">
+<p><em>Answer</em>. Either option A or C will work… and I want to argue that option C is the best choice here.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Concatenating all 20 proofs will work, but it is not <strong>succinct</strong>. It is <span class="math inline">\(20 \times\)</span> the size of a single proof.</li>
+<li>You cannot prove “I know the solution to all Sudoku puzzles,” because you don’t know the solutions.</li>
+<li>But what you can do is prove “I have in my possession valid non-interactive ZK proofs of all 20 Sudoku puzzles.” This is a perfectly valid thing to do! It is called a <strong>recursive zero knowledge proof</strong>, or <strong>proof-carrying data</strong>.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>This is somewhat mind-blowing. You can attach a tiny proof to any piece of data that explains its full provenance – which raw data it came from, and what data analysis was performed in order to produce it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/23-photoproof.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Recursive proofs of photograph alterations (source: <a href="https://ieeexplore.ieee.org/document/7546506">PhotoProof</a>, by Assa Naveh and Eran Tromer)</figcaption>
+</figure>
+</div>
+<!-- PhotoProof: Cryptographic Image Authentication for Any Set of Permissible Transformations -->
+<p>This technique has a wide range of applications in data science. But today we will look at one application involving cryptocurrencies.</p>
+</div>
+<hr>
+<!--
+## The Mina cryptocurrency
+-->
+<section id="mina-cryptocurrency" class="level3">
+<h3 class="anchored" data-anchor-id="mina-cryptocurrency">Mina cryptocurrency</h3>
+<p>Every cryptocurrency we have seen so far – Bitcoin, Ethereum, and Zcash – fundamentally relies on a blockchain data structure.</p>
+<ul>
+<li><p>The individual transactions might include digital signatures, smart contracts, or ZK proofs; no matter what, they are periodically grouped together into a block and appended to the existing chain.</p></li>
+<li><p>As a result, the blockchain for each cryptocurrency grows linearly with the number of transactions that have ever been made. For instance, the Bitcoin blockchain is currently <a href="https://www.blockchain.com/explorer/charts/blocks-size">787 GB in size</a>.</p></li>
+</ul>
+<div class="fragment">
+<p>Using recursive zero knowledge proofs, we can <em>substantially</em> reduce the size of the blockchain.</p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>Let’s imagine that the following picture contains part of the Zcash blockchain. Each block contains a series of transactions, and suppose that each one is a zero knowledge proof corresponding to a private transaction.</p>
+</div><div class="column" style="width:40%;">
+<p><img src="images/08-blockchain.png" class="img-fluid" width="400"></p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Question.</strong> How can the miner reduce the size of a block?</p>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. The miner can produce a <em>recursive proof</em> of the following statement:</p>
+<blockquote class="blockquote">
+<p>“I have seen a series of proofs by individual senders, they are all valid, and they result in specific nullifiers being added to the set.”</p>
+</blockquote>
+<p>Remember that a single zk-SNARK has constant size, independent of the complexity of the statement that produced it. So we can compress all signatures in a block effectively down to the size of a single transaction!</p>
+</div>
+<div class="fragment">
+<p>But why stop there? Recursion is such a powerful technique that we can use it between blocks too.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Recall that when a new client joins the cryptocurrency, the first thing it must do is to download the blockchain (or at least the headers) and verify all of them. That’s a lot of work, and we’re asking <em>every</em> new client to do the same thing.</li>
+<li>So here is an idea: when a miner produces a block, it proves that <em>all blocks since the start of time are valid</em>.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>That sounds like a lot of work, but actually it isn’t, thanks to the power of recursion. The miner of block <span class="math inline">\(N-1\)</span> has already posted a proof that the first <span class="math inline">\(N-1\)</span> blocks are valid. So the current miner can create a proof that:</p>
+<blockquote class="blockquote">
+<p>“I have seen individual proofs that each transaction in block <span class="math inline">\(N\)</span> are valid, <strong>and</strong> I have seen a proof that the first <span class="math inline">\(N-1\)</span> blocks contain valid transactions as well.”</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>The amazing result of all this recursion is a <strong>succinct blockchain</strong>.</p>
+<p>The <a href="https://minaprotocol.com/wp-content/uploads/technicalWhitepaper.pdf">Mina</a> blockchain can be summarized in about 20kB of data, even though the number of transactions on the network is continually growing.</p>
+<ul>
+<li>The zk-SNARK is about 1 kB in size</li>
+<li>The Merkle tree of the account table (which I mentioned earlier today) is about 20 kB in size</li>
+</ul>
+<p>This is so small that anyone can easily download it and verify the entire blockchain.</p>
+</div>
+<div class="fragment">
+<p>Note that <em>some</em> people need to act as:</p>
+<ul>
+<li>Full nodes that store the entire blockchain and perform the consensus protocol on top of it.</li>
+<li>Miners that produce new blocks to add to the chain.</li>
+</ul>
+<p>Fortunately, most people can act as <strong>ultralight clients</strong>. Thanks to the (recursive) ZK proofs, they only need the succinct summary of the blockchain in order to verify their balance, unlike with Bitcoin where the clients needed to place trust in the nodes/miners.</p>
+</div>
+<hr>
+</section>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+<div class="incremental">
+<ul class="incremental">
+<li><p>Today we have seen the privacy benefits that accrue when we combine zero knowledge proofs (Unit 4) with cryptocurrencies (Unit 2 of this course).</p></li>
+<li><p>It turns out that combining consensus protocols with cryptocurrencies also produces a huge win: we can replace the energy-intensive proof of work puzzles with an environmentally-friendly leader election protocol. This is the core idea behind a cryptocurrency called <a href="https://algorand.co/">Algorand</a>.</p></li>
+<li><p>More generally: each of the cryptographic tools we have built in this course is powerful on their own. And they can become even more powerful when we find clever ways to use them together!</p></li>
+</ul>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
