@@ -373,6 +373,7 @@ window.Quarto = {
   <li><a href="#non-interactive-proofs" id="toc-non-interactive-proofs" class="nav-link" data-scroll-target="#non-interactive-proofs"><span class="header-section-number">21.3</span> Non-interactive proofs</a>
   <ul class="collapse">
   <li><a href="#the-fiat-shamir-transform" id="toc-the-fiat-shamir-transform" class="nav-link" data-scroll-target="#the-fiat-shamir-transform">The Fiat-Shamir transform</a></li>
+  <li><a href="#an-aside-from-zk-to-digital-signatures" id="toc-an-aside-from-zk-to-digital-signatures" class="nav-link" data-scroll-target="#an-aside-from-zk-to-digital-signatures">An aside: From ZK to digital signatures</a></li>
   </ul></li>
   <li><a href="#zk-snarks" id="toc-zk-snarks" class="nav-link" data-scroll-target="#zk-snarks"><span class="header-section-number">21.4</span> zk-SNARKs</a>
   <ul class="collapse">
@@ -848,7 +849,6 @@ Verifier Victor<span class="math inline">\((x)\)</span>
 </section>
 <section id="non-interactive-proofs" class="level2" data-number="21.3">
 <h2 data-number="21.3" class="anchored" data-anchor-id="non-interactive-proofs"><span class="header-section-number">21.3</span> Non-interactive proofs</h2>
-<!-- from the Fiat-Shamir transform -->
 <p>Next, let’s transform this ZK proof into a 1-round protocol – that is, a <strong>single</strong> message sent by Peggy.</p>
 <!-- This is powerful, because -->
 <div class="incremental">
@@ -917,55 +917,49 @@ Verifier Victor<span class="math inline">\((x)\)</span>
 <p>One advantage of a non-interactive zero knowledge proof is that we can post it to a blockchain, in order to convince the whole world that (for instance) a financial transaction is sound. We will discuss ZK in the context of blockchains next time.</p>
 </div>
 <hr>
-<!--
-### An aside: From ZK to digital signatures
-
-When they proposed this transformation, Fiat and Shamir were not trying to to build non-interactive ZK. Instead, their goal was to build digital signatures!
-
-If you think about it, a digital signature is just a special case of a zero knowledge proof.
-
-:::: {.columns}
-::: {.column width="50%"}
-::: {.fragment}
-**Definition** of a _digital signature_.
-
-- `KeyGen`: produces keys $sk$ and $pk$
-- `Sign`${}_{sk}(m)$: produces a signature $\sigma$
-- `Verify`${}_{pk}(m, \sigma)$: returns `true` or `false`
--->
+</section>
+<section id="an-aside-from-zk-to-digital-signatures" class="level3">
+<h3 class="anchored" data-anchor-id="an-aside-from-zk-to-digital-signatures">An aside: From ZK to digital signatures</h3>
+<p>[Note: this aside will <strong>not</strong> be part of the final exam. However, the general idea of non-interactive proofs and the Fiat-Shamir transform (described above) is within scope of the exam.]</p>
+<p>When they proposed this transformation, Fiat and Shamir were not trying to to build non-interactive ZK. Instead, their goal was to build digital signatures!</p>
+<p>If you think about it, a digital signature is just a special case of a zero knowledge proof.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="fragment">
+<p><strong>Definition</strong> of a <em>digital signature</em>.</p>
+<ul>
+<li><code>KeyGen</code>: produces keys <span class="math inline">\(sk\)</span> and <span class="math inline">\(pk\)</span></li>
+<li><code>Sign</code><span class="math inline">\({}_{sk}(m)\)</span>: produces a signature <span class="math inline">\(\sigma\)</span></li>
+<li><code>Verify</code><span class="math inline">\({}_{pk}(m, \sigma)\)</span>: returns <code>true</code> or <code>false</code></li>
+</ul>
 <!--
 All three operations should be efficiently computable. Moreover, the digital signature must satisfy two requirements: correctness and EU-CMA.
 -->
-<!--
-:::
-:::
-::: {.column width="50%"}
-::: {.fragment}
-**Construction** of a digital signature using a ZK proof.
-:::
-
-::: {.incremental}
-- `KeyGen`: sample $sk$ at random, let $pk = H(sk)$
-- `Sign`${}_{sk}(m)$: create a non-interactive ZK proof $\sigma$ for the statement "I know $sk$ that is the preimage to $pk$, _and_ I approve the message $M$"
-- `Verify`$_{pk}(m, \sigma)$: check the validity of the proof
-:::
-:::
-::::
-
-::: {.fragment}
-As a result, one can build a digital signature scheme using _only a cryptographic hash function $H$_ (and a ZK proof, which using MPC-in-the-head also only needs $H$ to make a message commitment).
-
-In particular, this digital signature does _not_ rely on assumptions about discrete log or factoring!
-:::
-
-::: {.incremental}
-- That's helpful because discrete logs and factoring are known to be breakable if someone ever builds a sufficiently-large _quantum computer_
-- To plan ahead, NIST organized a [post-quantum cryptography competition](https://csrc.nist.gov/projects/post-quantum-cryptography) for the past decade to study and standardize replacements for the current systems that we use for public-key cryptography (the idea that I described above is one of many proposals they considered)
-:::
-
----
-
--->
+</div>
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<p><strong>Construction</strong> of a digital signature using a ZK proof.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><code>KeyGen</code>: sample <span class="math inline">\(sk\)</span> at random, let <span class="math inline">\(pk = H(sk)\)</span></li>
+<li><code>Sign</code><span class="math inline">\({}_{sk}(m)\)</span>: create a non-interactive ZK proof <span class="math inline">\(\sigma\)</span> for the statement “I know <span class="math inline">\(sk\)</span> that is the preimage to <span class="math inline">\(pk\)</span>, <em>and</em> I approve the message <span class="math inline">\(M\)</span>”</li>
+<li><code>Verify</code><span class="math inline">\(_{pk}(m, \sigma)\)</span>: check the validity of the proof</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>As a result, one can build a digital signature scheme using <em>only a cryptographic hash function <span class="math inline">\(H\)</span></em> (and a ZK proof, which using MPC-in-the-head also only needs <span class="math inline">\(H\)</span> to make a message commitment).</p>
+<p>In particular, this digital signature does <em>not</em> rely on assumptions about discrete log or factoring!</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>That’s helpful because discrete logs and factoring are known to be breakable if someone ever builds a sufficiently-large <em>quantum computer</em></li>
+<li>To plan ahead, NIST organized a <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">post-quantum cryptography competition</a> for the past decade to study and standardize replacements for the current systems that we use for public-key cryptography (the idea that I described above is one of many proposals they considered)</li>
+</ul>
+</div>
+<hr>
 </section>
 </section>
 <section id="zk-snarks" class="level2" data-number="21.4">
