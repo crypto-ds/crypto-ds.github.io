@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -323,8 +352,34 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#announcements" id="toc-announcements" class="nav-link active" data-scroll-target="#announcements">Announcements</a></li>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link" data-scroll-target="#learning-outcomes">Learning outcomes</a></li>
+  <li><a href="#review-from-last-lecture" id="toc-review-from-last-lecture" class="nav-link" data-scroll-target="#review-from-last-lecture">Review from last lecture</a></li>
+  <li><a href="#secure-voting" id="toc-secure-voting" class="nav-link" data-scroll-target="#secure-voting"><span class="header-section-number">23.1</span> Secure Voting</a></li>
+  <li><a href="#cryptographically-protecting-ballot-secrecy" id="toc-cryptographically-protecting-ballot-secrecy" class="nav-link" data-scroll-target="#cryptographically-protecting-ballot-secrecy"><span class="header-section-number">23.2</span> Cryptographically protecting ballot secrecy</a>
+  <ul class="collapse">
+  <li><a href="#public-key-encryption" id="toc-public-key-encryption" class="nav-link" data-scroll-target="#public-key-encryption">Public-key encryption</a></li>
+  <li><a href="#homomorphic-encryption" id="toc-homomorphic-encryption" class="nav-link" data-scroll-target="#homomorphic-encryption">Homomorphic encryption</a></li>
+  <li><a href="#application-to-elections" id="toc-application-to-elections" class="nav-link" data-scroll-target="#application-to-elections">Application to elections</a></li>
+  </ul></li>
+  <li><a href="#cryptographically-protecting-ballot-integrity" id="toc-cryptographically-protecting-ballot-integrity" class="nav-link" data-scroll-target="#cryptographically-protecting-ballot-integrity"><span class="header-section-number">23.3</span> Cryptographically protecting ballot integrity</a>
+  <ul class="collapse">
+  <li><a href="#onion-encryption" id="toc-onion-encryption" class="nav-link" data-scroll-target="#onion-encryption">Onion encryption</a></li>
+  </ul></li>
+  <li><a href="#how-elections-actually-work" id="toc-how-elections-actually-work" class="nav-link" data-scroll-target="#how-elections-actually-work"><span class="header-section-number">23.4</span> How elections actually work</a>
+  <ul class="collapse">
+  <li><a href="#end-to-end-voter-verifiability" id="toc-end-to-end-voter-verifiability" class="nav-link" data-scroll-target="#end-to-end-voter-verifiability">End-to-end voter verifiability</a></li>
+  <li><a href="#paper-auditing" id="toc-paper-auditing" class="nav-link" data-scroll-target="#paper-auditing">Paper auditing</a></li>
+  <li><a href="#risk-limiting-audits" id="toc-risk-limiting-audits" class="nav-link" data-scroll-target="#risk-limiting-audits">Risk-limiting audits</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -349,24 +404,541 @@ ul.task-list li input[type="checkbox"] {
 
 
 <hr>
-<p>To appear</p>
+<section id="announcements" class="level3">
+<h3 class="anchored" data-anchor-id="announcements">Announcements</h3>
+<ul>
+<li>Please pick up your card</li>
+<li>Exam 3 retries are due <strong>today at 10pm</strong></li>
+<li>Homework 9 is due <em>tomorrow</em> with a grace period until <strong>Thursday, Dec 10 at 10pm</strong></li>
+</ul>
+<p>Final exam</p>
+<ul>
+<li>Time: Wednesday, December 16 at 9am to 11am</li>
+<li>Location: <strong>PHO 205</strong> (<em>not the usual lecture room!</em>)</li>
+<li>Exam format
+<ul>
+<li>4 selection and 2 free-response questions for each of Units 1-3</li>
+<li>5 selection and 3 free-response questions for Unit 4</li>
+</ul></li>
+<li>Exam scoring: 22 total points allocated as
+<ul>
+<li>0.5 points per selection question</li>
+<li>1.5 points per free-response question <!-- on the Satisfactory/Close/Insufficient scale --></li>
+</ul></li>
+<li>Impact to final course grade
+<ul>
+<li>For everyone: will add (final exam - 14) to your final course score, whether positive or negative</li>
+<li>Only if it helps: your final exam score can replace your lowest exam score</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="learning-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="learning-outcomes">Learning outcomes</h3>
+<p>By the end of today’s lecture, you will learn:</p>
+<ul>
+<li>How the tools of cryptography can be used to design election tallying systems</li>
+<li>Why we don’t use (some of) them in political elections, and what we do instead</li>
+</ul>
+<p>Along the way, you will also see many new types of cryptosystems (public-key homomorphic encryption, threshold encryption, and onion encryption) and the importance of usable security.</p>
+<hr>
+</section>
+<section id="review-from-last-lecture" class="level3">
+<h3 class="anchored" data-anchor-id="review-from-last-lecture">Review from last lecture</h3>
+<p>The goals of this course are:</p>
+<ul>
+<li>To teach you how to <strong>think from an adversarial perspective</strong></li>
+<li>To learn how cryptography can be used to <strong>build secure and trustworthy data science systems</strong></li>
+</ul>
 <!--
-### Announcements
+that:
 
-- Please pick up your card
-- Wed 11/11 at 8pm: Homework 7 due ([NIST beacon](https://beacon.nist.gov/beacon/2.0/pulse/time/previous/1794409200001))
-- Fri 11/13: Lab 11 on [EKR sections 1.2--1.3](https://securecomputation.org/docs/pragmaticmpc.pdf) and [NBFMG section 4.3](https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf)
-- Mon 11/16: Exam 3
-- Fri 11/20 at 10pm: Exam 2 retries due
-- Mon 11/23 at 8pm: Homework 8 due
-
----
-
-### Learning outcomes
-
+- Reduce the level of trust required in other entities
+- Understand exactly what you are trusting other entities to do (i.e., how things could go wrong, and what needs to happen for a bad outcome to occur)
+- Verify that trusted entities are acting correctly
+- Have free will to change which entities you trust, and for what purposes
 -->
+<div class="fragment">
+<p>The cryptographic tools studied in this course allow for data-driven decision making, without the need to place blind trust in another company or person. For the last few lectures, we are looking at:</p>
+<ul>
+<li>what happens <em>when we combine multiple crypto protocols together</em> to build really powerful data science tools, and</li>
+<li>the impact that cryptography can have on society (in both good and bad ways)</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="secure-voting" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="secure-voting"><span class="header-section-number">23.1</span> Secure Voting</h2>
+<p>Let’s talk today about political elections… or more specifically, the task of voting and tabulating the votes to determine the winner of the election.</p>
+<div class="fragment">
+<p>There are many, many different kinds of election systems in regions across the world. For today, let’s think of the simplest type of election. (Many of the ideas I present today will generalize to other forms of elections as well.)</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>There is a single job that needs to be filled</li>
+<li>There are 2 candidates running for this job</li>
+<li>All voters have equal voting power</li>
+<li>Each voter chooses one of the two candidates</li>
+<li>Whoever receives the most votes wins the election (this is often called <em>plurality voting</em>)</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Since this is a security course, we are going to explore voting as a <em>security</em> problem.</p>
+<p>As a result, I will stick to this super-simple election mechanism and sidestep many other interesting questions about voting that can also be addressed using data science methods, such as:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Which kinds of voting systems produce fairer, more representative outcomes</li>
+<li>Which kinds of election procedures and policies increase voter turnout</li>
+<li>The process of <em>redistricting</em>, or how to choose the specific region that the election winner is going to represent</li>
+<li>…and many more!</li>
+</ul>
+</div>
+<hr>
+<p><strong>Interactive question.</strong> Let’s apply the knowledge and intuition that you have gained in this course to election voting. <em>What security requirements would you expect of a “good” voting system?</em></p>
+<div class="fragment">
+<p>To answer this question:</p>
+<ul>
+<li>Put yourself in the shoes of Mallory: think about “what could go wrong” if an election is organized or administered badly</li>
+<li>Use the CIA triad: think about issues that affect data confidentiality, integrity, or availability</li>
+<li>If you have time, discuss which issues seem the most (or least) concerning to you and possible countermeasures to mitigate your concerns</li>
+</ul>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. This is a complicated question! Here is at least one kind of security requirement that we might want for each part of the triad.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p><strong>Confidentiality</strong>: The election system should provide voters with <em>ballot secrecy</em>. That is, it should not be possible for other people to know who you have voted for, in order to avoid issues with peer pressure and voter intimidation. (This is one reason why, for example, the government sets up voting booths so that you can vote in confidence.)</p></li>
+<li><p><strong>Integrity</strong>: The tallying mechanism should have <em>ballot integrity</em> with <em>verifiable tallying</em>, so that people have confidence that the final count has not been tampered with.</p></li>
+<li><p><strong>Availability</strong>: The voting process should be (1) broadly available so that it is easy for people to participate in the election and (2) censorship-resistant so that nobody can stop citizens from voting. <!--
+(Admittedly this is mostly not a computational question, although sometimes it can be, as we heard from Prof. Sellars last week.)
+--></p></li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="cryptographically-protecting-ballot-secrecy" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="cryptographically-protecting-ballot-secrecy"><span class="header-section-number">23.2</span> Cryptographically protecting ballot secrecy</h2>
+<blockquote class="blockquote">
+<p>“Cryptography is not just about secrets, it enables collaboration without blind trust.”</p>
+<p>– Ben Adida</p>
+</blockquote>
+<p>[<em>Acknowledgment</em>: This section is based on slides from Ben Adida (<a href="http://assets.adida.net/presentations/ucl-voting-2009-02-03.pdf">1</a>, <a href="http://assets.adida.net/presentations/2010-03-19-truly-verifiable-voting.pdf">2</a>).]</p>
+<div class="fragment">
+<p>As a math problem, elections boil down to addition. Each voter chooses one of two candidates, and we want to compute the sum of all votes for each candidate.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>In other words: we can think of elections as just the problem of <strong>secure addition</strong>… and we know how to solve that!</li>
+<li>This is what cryptographers did when they first studied elections in the early 2000s</li>
+</ul>
+</div>
+<hr>
+<section id="public-key-encryption" class="level3">
+<h3 class="anchored" data-anchor-id="public-key-encryption">Public-key encryption</h3>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>Here is an idea: what if every voter <strong>encrypted</strong> their ballot and sent it to the election authorities? That would improve ballot secrecy.</p>
+<div class="incremental">
+<ul class="incremental">
+<li>So far, we have only talked about <em>symmetric encryption</em> between two people who have a shared symmetric key</li>
+<li>In elections, we might instead want it to be the case that everyone can encrypt a message to the election authorities, so that only they can open the votes</li>
+</ul>
+</div>
+<div class="fragment">
+<p>This is the idea behind <strong>public-key encryption</strong>.</p>
+</div>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/01-public-key.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Informal description of encryption and digital signatures (source: <a href="https://idea-instructions.com/public-key/">idea-instructions.com</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>We can use the math surrounding the hardness of factoring or (what I’ll show here) discrete logarithms to build public key encryption schemes.</p>
+<p>Here is a simple but effective scheme called <strong>El Gamal encryption</strong>.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>KeyGen: choose a secret exponent <span class="math inline">\(x\)</span> as the secret key, and post the public key <span class="math inline">\(h = g^{x}\)</span>.</li>
+<li><span class="math inline">\(\operatorname{Enc}_{pk}(m)\)</span>: choose a random exponent <span class="math inline">\(r\)</span> and construct the ciphertext <span class="math inline">\(c = (g^r, m \cdot h^r)\)</span>. Send these two group elements to the receiver.</li>
+<li><span class="math inline">\(\operatorname{Dec}_{sk}(c)\)</span>: Parse the ciphertext as <span class="math inline">\(c = (d, e)\)</span>. Compute <span class="math inline">\(m = \frac{e}{d^x}\)</span>.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>To see that this scheme is correct, note that a valid encryption will be decrypted as:</p>
+<p><span class="math display">\[\frac{e}{d^x} = \frac{m \cdot h^r}{(g^r)^x} = \frac{m \cdot g^{rx}}{g^{rx}} = m.\]</span></p>
+</div>
+<div class="fragment">
+<p>While I won’t prove it today, I claim that this scheme also maintains the secrecy of a message <span class="math inline">\(m\)</span> against any attacker Mallory who sees ciphertext but does not know the recipient’s secret key.</p>
+</div>
+<hr>
+</section>
+<section id="homomorphic-encryption" class="level3">
+<h3 class="anchored" data-anchor-id="homomorphic-encryption">Homomorphic encryption</h3>
+<p>One clever mathematical feature of this encryption scheme is that it is <strong>homomorphic</strong>. That is: if you take the product of two ciphertexts, the result is the encryption of the product of the two underlying messages! In math:</p>
+<p><span class="math display">\[\operatorname{Enc}_{pk}(m_1) \times \operatorname{Enc}_{pk}(m_2) = (d_1 d_2, e_1 e_2)\]</span></p>
+<div class="fragment">
+<p>decrypts to:</p>
+<p><span class="math display">\[\frac{e_1 e_2}{(d_1d_2)^x} = \frac{e_1}{(d_1)^x} \cdot \frac{e_2}{(d_2)^x} = \frac{m_1 \cdot h^{r_1}}{(g^{r_1})^x} \cdot \frac{m_2 \cdot h^{r_2}}{(g^{r_2})^x} = m_1 m_2.\]</span></p>
+</div>
+<div class="fragment">
+<p>Note that this multiplication of ciphertexts can be performed <em>even by people who do not have the secret key</em>! This is another form of protecting data analysis – we can compute over data that we cannot read.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>This is a nifty feature that symmetric encryption schemes like AES do not have!</li>
+<li>But also, it is not immediately clear how we can use this feature to our benefit… why would we want to multiply messages together?</li>
+</ul>
+</div>
+<div class="fragment">
+<p>If we make a small tweak to the encryption scheme (basically: put the message <span class="math inline">\(m\)</span> in the exponent), then I claim we can create a new encryption scheme that is <strong>additively homomorphic</strong>. By this I mean that anyone in the world can manipulate ciphertexts to produce the <em>sum</em> of the underlying plaintexts:</p>
+<p><span class="math display">\[\operatorname{Enc}_{pk}(m_1) \times \operatorname{Enc}_{pk}(m_2) = \operatorname{Enc}_{pk}(m_1 + m_2).\]</span></p>
+<p>Hence, we can add numbers “under the cover” of encryption!</p>
+</div>
+<hr>
+</section>
+<section id="application-to-elections" class="level3">
+<h3 class="anchored" data-anchor-id="application-to-elections">Application to elections</h3>
+<p>How can we use this feature in elections? Here is one possible approach.</p>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-enc-ballots.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Public ledger with encrypted ballots (source: <a href="http://assets.adida.net/presentations/ucl-voting-2009-02-03.pdf">Ben Adida’s slides</a>)</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:42%;">
+<div class="incremental">
+<ul class="incremental">
+<li>Each voter encrypts their vote as a 0 or 1, depending on the candidate they prefer – using a key that only the election authorities have</li>
+<li>Everyone posts their <em>encrypted</em> ballots publicly, say on a public ledger</li>
+<li>The election authorities calculate the encryption of the final vote tally, and decrypt the final result</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>One issue with this method is that the election authorities hold a secret key that allows them to decrypt any individual voter’s ballot too.</p>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:49%;">
+<p>The good news is that we know how to solve this problem using MPC-like techniques. We can build <strong>threshold decryption</strong> schemes that:</p>
+<ul>
+<li>Distribute trust among many different election authorities, so that a large quorum of them are required to decrypt any ciphertext</li>
+<li>Only require each voter to trust that there are some honest election authorities <!-- who would decrypt the final tally but refuse to decrypt an individual ballot --></li>
+</ul>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-threshold-dec.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Threshold decryption of a ballot (source: <a href="http://assets.adida.net/presentations/ucl-voting-2009-02-03.pdf">Ben Adida’s slides</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="cryptographically-protecting-ballot-integrity" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="cryptographically-protecting-ballot-integrity"><span class="header-section-number">23.3</span> Cryptographically protecting ballot integrity</h2>
+<p>[<em>Acknowledgment</em>: This section is also based on slides from Ben Adida (<a href="http://assets.adida.net/presentations/ucl-voting-2009-02-03.pdf">1</a>, <a href="http://assets.adida.net/presentations/2010-03-19-truly-verifiable-voting.pdf">2</a>).]</p>
+<p>Homomorphic encryption has addressed the ballot secrecy issue. But so far, we have not addressed the question of data integrity.</p>
+<div class="incremental">
+<ul class="incremental">
+<li>As written, the election authorities could collude to make up a final answer, and the public would knot know that they have done so</li>
+<li>Also, individual voters could cheat by building an invalid ballot… say, to give +2 votes or +1000 votes to their preferred candidate</li>
+</ul>
+</div>
+<div class="fragment">
+<p>The good news is that we can address this problem using <em>zero knowledge proofs</em>!</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>Each voter can prove that they know the message <span class="math inline">\(m\)</span> and randomness <span class="math inline">\(r\)</span> that form their encrypted ballot <span class="math inline">\(\operatorname{Enc}_{pk}(m, r)\)</span>, and that <span class="math inline">\(m \in \{0, 1\}\)</span></li>
+<li>Since the encrypted ballots are posted to a public ledger, everyone can calculate the ciphertext <span class="math inline">\(c^*\)</span> corresponding to the final vote tally</li>
+<li>Each election authority can prove that they performed their part of the threshold decryption of <span class="math inline">\(c^*\)</span></li>
+</ul>
+</div>
+<!-- 
+::: {.fragment}
+In fact, the solution here uses the same technique as with Sudoku puzzles. We want to build a digital equivalent of "shuffling" for the ballots.
+
+- Let's say that there are $N$ election authorities that we are distributing our trust between
+- We can ask each of them to perform a shuffle of all ballots, in turn: this system is called a **mixnet**
+- The authorities can _prove_ that they performed the shuffle honestly on the real encrypted ballots
+
+![Mixnet (source: [Ben Adida's slides](http://assets.adida.net/presentations/2010-03-19-truly-verifiable-voting.pdf))](images/24-mixnet.png){width=500}
+:::
+-->
+<hr>
+<section id="onion-encryption" class="level3">
+<h3 class="anchored" data-anchor-id="onion-encryption">Onion encryption</h3>
+<p>Here is an alternative, and simpler strategy. It does not need homomorphic encryption, and instead uses ordinary public key encryption with <span class="math inline">\(N = 3\)</span> election authorities whose public keys are <span class="math inline">\(pk_A\)</span>, <span class="math inline">\(pk_B\)</span>, and <span class="math inline">\(pk_C\)</span>.</p>
+<div class="incremental">
+<ol class="incremental" type="1">
+<li><p>Each voter posts on a public ledger an <strong>onion encryption</strong> (i.e., a layered encryption) ciphertext <span class="math display">\[c = \operatorname{Enc}_{pk_A}(\operatorname{Enc}_{pk_B}(\operatorname{Enc}_{pk_C}(m))),\]</span> where <span class="math inline">\(m\)</span> is their plaintext vote</p></li>
+<li><p>Election authority A removes the outermost layer of the encryption, and also shuffles the ballots</p></li>
+<li><p>Election authority B removes the middle layer of the encryption, and also shuffles the ballots</p></li>
+<li><p>Election authority C removes the final layer of the encryption, shuffles the ballots, and <em>publishes the result</em></p></li>
+</ol>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Onion encryption is also used in the <a href="https://www.torproject.org/">Tor network</a> for anonymous communication.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:44%;">
+<p>If the election authorities perform the shuffling honestly and also keep their permutations secret, then:</p>
+<ul>
+<li>Everyone sees a pile of votes for each candidate.</li>
+<li>But nobody can link the votes to the individual voters!</li>
+</ul>
+</div><div class="column" style="width:51%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-shuffled-ballots.png" class="img-fluid figure-img" width="300"></p>
+<figcaption>A set of ballots, after shuffling (source: <a href="http://assets.adida.net/presentations/2010-03-19-truly-verifiable-voting.pdf">Ben Adida’s slides</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>However, a cheating election authority could perform the shuffle incorrectly, say by</p>
+<ul>
+<li>Dropping valid ballots, and</li>
+<li>Inserting fake ballots in the middle of the mixnet.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Once again, we can solve this problem with a ZK proof, so that the authority <strong>proves</strong> to the rest of the world that she performed the shuffle correctly. One benefit of this new approach is that now each voter can check the election authorities’ work to ensure that her vote is <em>included</em> in the final tally. So the resulting system looks more like this:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-enc-verified-ballots.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Public ledger with encrypted ballots, plus verification (source: <a href="http://assets.adida.net/presentations/2010-03-19-truly-verifiable-voting.pdf">Ben Adida’s slides</a>)</figcaption>
+</figure>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="how-elections-actually-work" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="how-elections-actually-work"><span class="header-section-number">23.4</span> How elections actually work</h2>
+<p>What I have presented to you today is the state of cryptographic research into election systems by around 2005, give or take.</p>
+<div class="incremental">
+<ul class="incremental">
+<li>However, to my knowledge, these ideas are not present in any mainstream voting system</li>
+<li>Modern election systems have security concerns that go beyond ballot secrecy and data integrity</li>
+</ul>
+</div>
+<div class="fragment">
+<p>I want to return to (and rephrase) the question that I posed at the start of today’s class about the security questions involved with political elections.</p>
+<p><strong>Question.</strong> What is the point of an election system, <em>beyond</em> mathematically calculating the correct result?</p>
+</div>
+<div class="fragment">
+<p><em>One possible answer</em>. Provide enough evidence to convince the losing candidate (and their voters) that they have lost the election.</p>
+<blockquote class="blockquote">
+<p>“The People have spoken… the bastards!”</p>
+<p>– Dick Tuck, 1966 concession speech</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>Our cryptographic approach to election security is insufficient in at least two ways:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>It is not sufficient to <em>detect</em> problems, because there is no obvious recourse to that. Instead, we want to proactively <strong>prevent</strong> problems from happening.</p></li>
+<li><p>It is not sufficient for an election to be secure. It must also be the case that people <strong>believe</strong> that the election is secure.</p></li>
+</ul>
+</div>
+<hr>
+<section id="end-to-end-voter-verifiability" class="level3">
+<h3 class="anchored" data-anchor-id="end-to-end-voter-verifiability">End-to-end voter verifiability</h3>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>Voting is a complicated process with many moving pieces.</p>
+<ul>
+<li>There is the voter registration process and the government’s work to verify eligibility</li>
+<li>On the day(s) of the election, voters and election authorities interact with many computational and paper systems</li>
+<li>A good election system provides a solid <em>chain of custody</em> throughout this entire process</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-e2e-chain.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Voting process (source: <a href="http://assets.adida.net/presentations/2010-03-19-truly-verifiable-voting.pdf">Ben Adida’s slides</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>For an individual voter, a good election system protects against all the places where their vote could be dropped or miscounted. This is called <strong>end-to-end voter verifiability</strong>.</p>
+<p><img src="images/24-e2e-verify.png" class="img-fluid" width="700"></p>
+</div>
+<div class="fragment">
+<p>A good election system should convince the voters that each step in this process was done correctly. (By contrast, our ZK proofs from before only checked the “counted as collected” part of the voting process.)</p>
+<blockquote class="blockquote">
+<p>“Each property should not only be true, but be verifiably true.”</p>
+<p>– Ron Rivest</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>Many of these systems involve computers. The ballot itself could be recorded with a computer, or it could be recorded on paper and then counted with computers.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Computer</th>
+<th style="text-align: center;">Paper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img src="images/24-vote-electronic.png" class="img-fluid" width="200" alt="Voting on an electronic system"></td>
+<td style="text-align: center;"><img src="images/24-vote-paper.png" class="img-fluid" width="200" alt="Voting on a paper-based system"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>We as computational and data scientists know easily these systems can become either wonky (e.g., hitting an edge case for which there was no prior testing) or compromised (e.g., with malware). Given the importance of elections, another important security requirement emerges called software independence:</p>
+</div>
+<div class="fragment">
+<div id="def-com" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 23.1 (Software independence)</strong></span> A voting system is <strong>software independent</strong> if:</p>
+<ol type="1">
+<li>An <em>undetected</em> change or error in its software cannot cause an undetectable change or error in an election outcome</li>
+</ol>
+<p>A voting system is <strong>strongly software independent</strong> if it also satisfies a second requirement:</p>
+<ol start="2" type="1">
+<li>A <em>detected</em> change or error in an election outcome (due to change or error in the software) can be corrected without re-running the election</li>
+</ol>
+</div>
+</div>
+<hr>
+</section>
+<section id="paper-auditing" class="level3">
+<h3 class="anchored" data-anchor-id="paper-auditing">Paper auditing</h3>
+<p>One way that we achieve the goal of “no do-overs” is to ensure that close elections can be <strong>recounted</strong>, potentially by hand if need be.</p>
+<ul>
+<li><p>For this process to be possible, it is important that there be a paper trail. This is why modern voting systems, even those involving a computer, provide a <strong>voter-verified paper audit trail</strong>.</p></li>
+<li><p>Also, recall that elections must satisfy two equally important goals: that they be correct, and that people believe that they’re correct.</p></li>
+</ul>
+<div class="fragment">
+<p>The cryptographic tools that we have studied in this course, like ZK proofs, do help to build evidence in the correctness of the process. But that evidence can be hard for people to understand and interpret, especially in a political process.</p>
+<blockquote class="blockquote">
+<p>“With cryptography [like zero knowledge proofs], you’re just moving the black box. Few people really understand it or trust it.”</p>
+<p>– California Secretary of State, 7/30/2008 (paraphrased)</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>For this reason:</p>
+<ul>
+<li>We need to provide procedures to audit elections that are easy for people to understand – even if they aren’t paying much attention to the process</li>
+<li>This is a new <strong>usability</strong> requirement that we never considered in our previous examples of protecting data in use, such as the Boston wage gap study or the Sudoku ZK proof example</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="risk-limiting-audits" class="level3">
+<h3 class="anchored" data-anchor-id="risk-limiting-audits">Risk-limiting audits</h3>
+<p>One popular approach nowadays is the idea of <strong>risk-limiting audits</strong>. The high level idea is to check the vote tallying system to make sure it is returning the correct answer, by picking a small number of ballots at random and comparing the outcome of the machine tally to a manual count.</p>
+<div class="fragment">
+<p>This can often be quite cheap to do! Consider for example a first-past-the-post election in which candidate A wins 60% of the vote and candidate B wins 40% of the vote.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>It isn’t actually important to test that the machine is perfectly correct. That would require a full manual recount.</li>
+<li>Instead, you would merely have to check that the machine doesn’t have more than 10% systematic error in one direction. This is a statistics problem, and you can calculate the random sample required to have less than this amount of error; it can usually be as low as a few dozen or hundred ballots.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>To conduct the risk-limiting audits, you only need three things. (I’ll show an example of a real risk-limiting audit done in Rhode Island.)</p>
+<p>First, you need the stack of paper ballots.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-RI-1.jpg" class="img-fluid figure-img" width="600"></p>
+<figcaption>Image source: <a href="https://www.abc6.com/ri-board-of-elections-to-conduct-post-election-risk-limiting-audit-on-nov-23/">ABC station in Providence, RI</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p>Second, you need some dice to choose some of the ballots from the pile at random.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/24-RI-2.jpg" class="img-fluid figure-img" width="600"></p>
+<figcaption>Image source: <a href="https://time.com/5510100/risk-limiting-audit-election-security/">Time Magazine</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment">
+<p>And finally, you need cameras to show the process to the electorate. That’s it!</p>
+</div>
+<hr>
+</section>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+<p>How should we think about today’s class?</p>
+<div class="incremental">
+<ul class="incremental">
+<li><p>Perhaps one takeaway from this particular lecture is that we’ve gone backwards today: moving away from electronic systems toward their physical counterparts.</p></li>
+<li><p>But I think a better way to think about election systems is that we are applying all of the concepts and lessons learned in this class, <em>and</em> adding the additional requirement that it needs to be easy to perform and to understand for a physical process like voting.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Let me close with a quote from Prof.&nbsp;Matt Blaze, a long-time expert on election security.</p>
+<blockquote class="blockquote">
+<p>I often say that election security is by far the hardest technical problem I’ve ever encountered. Why? Four reasons:</p>
+<ol type="1">
+<li><p>Contradictory critical requirements, particularly vote secrecy vs.&nbsp;transparency.</p></li>
+<li><p>No truly neutral trusted third parties.</p></li>
+<li><p>Election do-overs are generally impossible, so the ability to merely detect problems is insufficient. You have to reliably prevent them.</p></li>
+<li><p>Much of the technology than can manage the complexity of elections is inherently untrustworthy.</p></li>
+</ol>
+</blockquote>
+</div>
+<div class="fragment">
+<p>If you want a broader list of election security requirements, <a href="https://www.cs.cornell.edu/courses/cs513/2002SP/proj.00.StuSolns/sp2580.htm">this list</a> is a good starting point. Here are a few requirements that I did not have time to cover in today’s class.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p><strong>Non-coercibility</strong>: Voters should not be able to prove how they voted, even if they wanted to! In particular, voters should not receive a receipt of their votes. Otherwise, they could be coerced or bribed.</p></li>
+<li><p><strong>Collusion resistance</strong>: Voter privacy must be assured even if everything fails, everyone colludes, and there is a court order to reveal all election data. In particular, vote secrecy must not depend only on communication protocol and cryptographic assumptions.</p></li>
+<li><p><strong>Reliability</strong>: Even in the event of numerous or major failures (such as loss of Internet communication), the system should be robust, and no loss of vote should happen.</p></li>
+</ul>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
