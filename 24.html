@@ -322,8 +322,41 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#announcements" id="toc-announcements" class="nav-link active" data-scroll-target="#announcements">Announcements</a></li>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link" data-scroll-target="#learning-outcomes">Learning outcomes</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#crypto-and-the-first-amendment" id="toc-crypto-and-the-first-amendment" class="nav-link" data-scroll-target="#crypto-and-the-first-amendment"><span class="header-section-number">24.1</span> Crypto and the First Amendment</a>
+  <ul class="collapse">
+  <li><a href="#the-crypto-wars" id="toc-the-crypto-wars" class="nav-link" data-scroll-target="#the-crypto-wars">The crypto wars</a></li>
+  <li><a href="#crypto-war-1-key-length" id="toc-crypto-war-1-key-length" class="nav-link" data-scroll-target="#crypto-war-1-key-length">Crypto War 1: key length</a></li>
+  <li><a href="#code-as-speech" id="toc-code-as-speech" class="nav-link" data-scroll-target="#code-as-speech">Code as speech</a></li>
+  </ul></li>
+  <li><a href="#crypto-and-the-second-and-third-amendments" id="toc-crypto-and-the-second-and-third-amendments" class="nav-link" data-scroll-target="#crypto-and-the-second-and-third-amendments"><span class="header-section-number">24.2</span> Crypto and the Second and Third Amendments?</a>
+  <ul class="collapse">
+  <li><a href="#crypto-war-2-key-escrow" id="toc-crypto-war-2-key-escrow" class="nav-link" data-scroll-target="#crypto-war-2-key-escrow">Crypto War 2: key escrow</a></li>
+  <li><a href="#funding-of-crypto-research" id="toc-funding-of-crypto-research" class="nav-link" data-scroll-target="#funding-of-crypto-research">Funding of crypto research</a></li>
+  <li><a href="#export-controls" id="toc-export-controls" class="nav-link" data-scroll-target="#export-controls">Export controls</a></li>
+  </ul></li>
+  <li><a href="#crypto-and-intellectual-property" id="toc-crypto-and-intellectual-property" class="nav-link" data-scroll-target="#crypto-and-intellectual-property"><span class="header-section-number">24.3</span> Crypto and Intellectual Property</a>
+  <ul class="collapse">
+  <li><a href="#anti-circumvention" id="toc-anti-circumvention" class="nav-link" data-scroll-target="#anti-circumvention">Anti-circumvention</a></li>
+  <li><a href="#computer-fraud-and-abuse-act" id="toc-computer-fraud-and-abuse-act" class="nav-link" data-scroll-target="#computer-fraud-and-abuse-act">Computer Fraud and Abuse Act</a></li>
+  </ul></li>
+  <li><a href="#crypto-and-the-fourth-amendment" id="toc-crypto-and-the-fourth-amendment" class="nav-link" data-scroll-target="#crypto-and-the-fourth-amendment"><span class="header-section-number">24.4</span> Crypto and the Fourth Amendment</a>
+  <ul class="collapse">
+  <li><a href="#legal-constraints-on-digital-searches" id="toc-legal-constraints-on-digital-searches" class="nav-link" data-scroll-target="#legal-constraints-on-digital-searches">Legal constraints on digital searches</a></li>
+  <li><a href="#crypto-war-3-key-duration" id="toc-crypto-war-3-key-duration" class="nav-link" data-scroll-target="#crypto-war-3-key-duration">Crypto War 3: key duration</a></li>
+  <li><a href="#legal-incentives-to-use-good-crypto" id="toc-legal-incentives-to-use-good-crypto" class="nav-link" data-scroll-target="#legal-incentives-to-use-good-crypto">Legal incentives to use good crypto</a></li>
+  </ul></li>
+  <li><a href="#crypto-and-the-fifth-amendment" id="toc-crypto-and-the-fifth-amendment" class="nav-link" data-scroll-target="#crypto-and-the-fifth-amendment"><span class="header-section-number">24.5</span> Crypto and the Fifth Amendment</a></li>
+  <li><a href="#thanks" id="toc-thanks" class="nav-link" data-scroll-target="#thanks"><span class="header-section-number">24.6</span> Thanks!</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -348,24 +381,710 @@ ul.task-list li input[type="checkbox"] {
 
 
 <hr>
-<p>To appear</p>
-<!--
-### Announcements
+<section id="announcements" class="level3">
+<h3 class="anchored" data-anchor-id="announcements">Announcements</h3>
+<ul>
+<li>Please pick up your card</li>
+<li>Homework 9 late grace period is <em>tomorrow at 10pm</em></li>
+<li>Final exam is on Wed 12/16 at 9-11am in room <strong>PHO 205</strong></li>
+<li>Complete the course survey, if you have not already done so</li>
+</ul>
+<hr>
+</section>
+<section id="learning-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="learning-outcomes">Learning outcomes</h3>
+<p>By the end of today’s lecture, you will learn:</p>
+<ul>
+<li>Where and why the law might require, incentivize, constrain, or prohibit the use of cryptography</li>
+<li>Your rights and responsibilities to use your cryptographic knowledge for good</li>
+</ul>
+<hr>
+</section>
+<section id="overview" class="level3">
+<h3 class="anchored" data-anchor-id="overview">Overview</h3>
+<p>The goals of this course are to teach you:</p>
+<ul>
+<li>How to think from an adversarial perspective</li>
+<li>How to build secure and trustworthy data science systems</li>
+</ul>
+<div class="fragment">
+<p>It turns out that (some) lawyers think about these topics too! In this final lecture, we will discuss the relationship between cryptography and the law (and also ethics and public policy).</p>
+</div>
+<div class="fragment">
+<p>Some ground rules upfront:</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>The questions I ask you today generally have no “right” or “wrong” answers… so please share your genuine opinions! I encourage discussion and debate on ideas, but do <em>not</em> criticize other people.</li>
+<li>We will focus today on the law in the United States… and only some of them, at a high level. <!-- Many, though not all, of the general principles apply elsewhere, although the exact details may differ --></li>
+<li>I am not a lawyer, and this lecture is not legal advice!</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<div class="columns">
+<div class="column" style="width:64%;">
+<p>If you ever do need legal advice about technology, all BU students can visit the <a href="https://www.bu.edu/law/experiential-learning/clinics/bu-mit-student-innovations-law-clinic/">BU/MIT Student Innovations Law Clinic</a> for free</p>
+</div><div class="column" style="width:6%;">
 
-- Please pick up your card
-- Wed 11/11 at 8pm: Homework 7 due ([NIST beacon](https://beacon.nist.gov/beacon/2.0/pulse/time/previous/1794409200001))
-- Fri 11/13: Lab 11 on [EKR sections 1.2--1.3](https://securecomputation.org/docs/pragmaticmpc.pdf) and [NBFMG section 4.3](https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf)
-- Mon 11/16: Exam 3
-- Fri 11/20 at 10pm: Exam 2 retries due
-- Mon 11/23 at 8pm: Homework 8 due
+</div><div class="column" style="width:30%;">
+<p><img src="images/25-silc.png" class="img-fluid" width="500"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p><em>Acknowledgment</em>: I want to credit <a href="https://www.albertsellars.law/team">Andy Sellars</a>, former BU professor and director of the BU/MIT law clinic, as the inspiration for many of the topics that I will present in today’s lecture. (Any errors or omissions are my own.)</p>
+</div>
+<div class="fragment">
+<p>I have structured today’s lecture loosely around parts of the U.S. Constitution. As a result:</p>
+<ul>
+<li>I will mostly focus on the relationship between government and individual people, and the rights and freedoms that people have</li>
+<li>I will say less about regulations imposed by the government on technology companies</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="crypto-and-the-first-amendment" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="crypto-and-the-first-amendment"><span class="header-section-number">24.1</span> Crypto and the First Amendment</h2>
+<p>The First Amendment to the U.S. Constitution says (emphasis added by me):</p>
+<blockquote class="blockquote">
+<p>Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the <strong>freedom of speech</strong>, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.</p>
+</blockquote>
+<div class="fragment">
+<p><strong>Interactive question.</strong> Where do you think that cryptography most often connects to freedom of speech?</p>
+<ol type="A">
+<li>Users of cryptography argue that using cryptography is free speech</li>
+<li>Users of cryptocurrency argue that posting monetary transactions on a blockchain is free speech</li>
+<li>Developers of cryptocurrency smart contracts argue that distributing crypto <!-- in a decentralized way --> is free speech</li>
+<li>Developers of cryptography code argue that releasing open-source code is free speech</li>
+</ol>
+</div>
+<div class="fragment">
+<p><em>Answer</em>. All of them! The first three arguments have been debated in <a href="https://repository.law.uic.edu/jitpl/vol14/iss2/6/">law journals</a>, <a href="https://finance.yahoo.com/news/why-bitcoin-protected-first-amendment-131705071.html">web posts</a>, and <a href="https://decrypt.co/283890/tornado-cash-roman-storm-free-speech-defense">court cases</a>. In today’s lecture, I want to focus on item D.</p>
+</div>
+<hr>
+<section id="the-crypto-wars" class="level3">
+<h3 class="anchored" data-anchor-id="the-crypto-wars">The crypto wars</h3>
+<p>“<em>Crypto wars</em>” is an informal, and admittedly bombastic, term to describe the long-running debate between:</p>
+<div class="incremental">
+<ul class="incremental">
+<li>Civil libertarians who (to oversimplify) believe that encryption is an important tool to shield potential victims of digital crimes and therefore <em>protect public safety</em></li>
+<li>Government law enforcement and national security officials who (again to oversimplify) believe that they need to decrypt data in order to find dangerous people and <em>protect public safety</em></li>
+</ul>
+</div>
+<div class="fragment">
+<p>I like to think about the “crypto wars” as proceeding in three phases.</p>
+<ol type="1">
+<li><strong>Key length</strong>: governments try to limit the length of cryptographic key material, in order to make brute force attacks easier</li>
+<li><strong>Key escrow</strong>: governments try to build devices that send a copy of the cryptographic key to them</li>
+<li><strong>Key duration</strong>: governments try to stop end-to-end encryption and one-time use keys, instead preferring client-server encryption with long-term keys that they can fetch from the server</li>
+</ol>
+</div>
+<hr>
+</section>
+<section id="crypto-war-1-key-length" class="level3">
+<h3 class="anchored" data-anchor-id="crypto-war-1-key-length">Crypto War 1: key length</h3>
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>In the 1970s, the government directly tried to limit key length through its standardization power.</p>
+<ul>
+<li>The original Data Encryption Standard (DES) was initially designed by IBM with a 64 bit key</li>
+<li>The U.S. National Security Agency then made several modifications, which improved the cipher’s resistance to cryptanalysis but lowered the key length to 56 bits</li>
+<li>This small key size was brute-forceable by the late 1980s, and is cheap today</li>
+</ul>
+</div><div class="column" style="width:5%;">
 
----
+</div><div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-1a-eff-des.jpg" class="img-fluid figure-img" width="300"></p>
+<figcaption>EFF’s DES cracking machine (image source: <a href="https://en.wikipedia.org/wiki/Data_Encryption_Standard">Wikipedia</a>)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>By the 1990s, the U.S. government tried to restrict key length via <em>export controls</em>. People inside the United States could download software with strong key lengths, but everyone else could only use 40-bit keys.</p>
+</div><div class="column" style="width:5%;">
 
-### Learning outcomes
+</div><div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-1a-export-control.png" class="img-fluid figure-img" width="300"></p>
+<figcaption>Image source: <a href="https://www.verypdf.com/wordpress/201110/how-can-i-add-password-protection-for-pdf-files-with-40-or-128-bit-encryption-4797.html">VeryPDF</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:42%;">
+<p>Cryptographers came up with many clever (and sometimes useful) ways to circumvent the spirit – but not the letter – of export control restriction on computer code.</p>
+</div><div class="column" style="width:3%;">
 
--->
+</div><div class="column" style="width:27%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-1a-rsa.jpg" class="img-fluid figure-img" width="350"></p>
+<figcaption>Image source: <a href="https://en.wikipedia.org/wiki/Code_as_speech">Wikipedia</a></figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:3%;">
+
+</div><div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-1a-schneier.jpg" class="img-fluid figure-img" width="300"></p>
+<figcaption>Image source: <a href="https://www.amazon.com/Applied-Cryptography-Protocols-Algorithms-Source/dp/0471117099">Amazon</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="code-as-speech" class="level3">
+<h3 class="anchored" data-anchor-id="code-as-speech">Code as speech</h3>
+<p>How does the First Amendment relate to restrictions on key length? Let’s discuss the court case <em>Bernstein v. United States</em>.</p>
+<div class="incremental">
+<ul class="incremental">
+<li>In the 1990s, Dan Bernstein was a PhD student at UC Berkeley (now he is a professor at UIC)</li>
+<li>With the assistance of lawyers from the <a href="https://www.eff.org/">Electronic Frontier Foundation</a>, he sued the U.S. government to argue against a then-requirement to pre-register his crypto code with the government and obtain a license to distribute it</li>
+<li>He won! The U.S. Court of Appeals for the Ninth Circuit decided that “the challenged regulations constitute a prior restraint on speech that offends the First Amendment” (<a href="https://www.eff.org/files/filenode/bernstein/19990506_circuit_decision.html">source</a>).</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>United States federal courts
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There are three levels to the U.S. federal judiciary system: district courts, 13 appellate courts, and the Supreme Court.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-courts-appeals.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Image source: <a href="https://www.uscourts.gov/file/document/us-federal-courts-circuit-map">uscourts.gov</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>This court decision (and a few others) form part of a <a href="https://en.wikipedia.org/wiki/Code_as_speech">legal argument</a> in the United States that creating and disseminating computer code is an act of expression that can constitute legally-protected speech.</p>
+<p>Apple cited the <em>Bernstein</em> case in its arguments for the 2016 <em>Apple v. FBI</em> court case that we discussed in <a href="15.html">Lecture 15</a>.</p>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Do not take this “code as speech” argument too literally. If you do illegal things with computers, do <strong>not</strong> expect this to act as a get-out-of-jail free card.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="crypto-and-the-second-and-third-amendments" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="crypto-and-the-second-and-third-amendments"><span class="header-section-number">24.2</span> Crypto and the Second and Third Amendments?</h2>
+<p>The Second Amendment to the U.S. Constitution says:</p>
+<blockquote class="blockquote">
+<p>A well regulated Militia, being necessary to the security of a free State, the right of the people to keep and bear Arms, shall not be infringed.</p>
+</blockquote>
+<div class="fragment">
+<p>The Third Amendment to the U.S. Constitution says:</p>
+<blockquote class="blockquote">
+<p>No Soldier shall, in time of peace be quartered in any house, without the consent of the Owner, nor in time of war, but in a manner to be prescribed by law.</p>
+</blockquote>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>The Third Amendment is rarely relevant to anything.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-3a-onion.png" class="img-fluid figure-img" width="175"></p>
+<figcaption>Image source: <a href="https://theonion.com/third-amendment-rights-group-celebrates-another-success-1819569379/">The Onion</a></figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:45%;">
+<div class="fragment">
+<p>I suppose it is <a href="https://repository.uclawsf.edu/cgi/viewcontent.cgi?article=1001&amp;context=hastings_science_technology_law_journal">possible</a> to <a href="https://bitcoinmagazine.com/legal/digital-second-amendment-preserving-bitcoin-rights">connect</a> these amendments to crypto.</p>
+<p><img src="images/25-3a-twitter.png" class="img-fluid" width="300"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Admittedly these arguments are a stretch, and these amendments do not directly impact crypto as much as the First Amendment did. But still:</p>
+<ul>
+<li>What is the Clipper chip?</li>
+<li>Should cryptography be categorized as a <em>weapon</em>, for legal purposes? (Remember that militaries have been using cryptography for thousands of years, going back to Julius Caesar.)</li>
+</ul>
+</div>
+<hr>
+<section id="crypto-war-2-key-escrow" class="level3">
+<h3 class="anchored" data-anchor-id="crypto-war-2-key-escrow">Crypto War 2: key escrow</h3>
+<p>The second crypto war, in the 1990s, was focused on <strong>key escrow</strong>, in which governments tried to build devices that would copy cryptographic keys and send a copy to themselves.</p>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-2a-clipper1.jpg" class="img-fluid figure-img" width="300"></p>
+<figcaption>Clipper chip (image source: <a href="https://en.wikipedia.org/wiki/Clipper_chip">Wikipedia</a>)</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:41%;">
+<p>The most famous example of key escrow was the U.S. National Security Agency’s failed attempt to install a <em>Clipper chip</em> on every telephone, which would “allow Federal, State, and local law enforcement officials the ability to decode intercepted voice and data transmissions.”</p>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-2a-clipper2.gif" class="img-fluid figure-img" width="300"></p>
+<figcaption>Anti-Clipper chip advertisement</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>One of the reasons the Clipper chip idea failed is that it could not withstand cryptanalysis.</p>
+<ul>
+<li>In 1994, Matt Blaze <!-- the same person I quoted at the end of the last lecture on election security --> published a <a href="https://dl.acm.org/doi/10.1145/191177.191193">paper</a> showing how to circumvent the Clipper chip</li>
+<li>In the late 1990s, cryptographers showed a variety of <a href="https://dspace.mit.edu/handle/1721.1/117329">instrinsic risks</a> and <a href="https://dl.acm.org/doi/10.1145/227234.227239">fundamental flaws</a> in all proposed key escrow algorithms</li>
+</ul>
+</div>
+<!-- but this is not the end of the story regarding phone companies and wiretaps on encrypted data, more to come in the 4A section -->
+<hr>
+</section>
+<section id="funding-of-crypto-research" class="level3">
+<h3 class="anchored" data-anchor-id="funding-of-crypto-research">Funding of crypto research</h3>
+<p>We also see the dichotomy between civilian and military applications of crypto when looking at funding sources for crypto research.</p>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:53%;">
+<p>In the early 1980s, <!-- after crypto innovations in academia from the late 1970s --> the U.S. government commissioned a report to consider the best organization to oversee and fund research in cryptography.</p>
+<ul>
+<li><a href="https://www.nsf.gov/">NSF</a> supports basic science research broadly</li>
+<li><a href="https://www.nsa.gov/">NSA</a> and <a href="https://www.darpa.mil/">DARPA</a> support research with applications to the Department of Defense</li>
+</ul>
+<div class="fragment">
+<p>Generally, the report recommends all of the above. These agencies all support crypto research to this day.</p>
+</div>
+</div><div class="column" style="width:3%;">
+
+</div><div class="column" style="width:42%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-2a-funding.png" class="img-fluid figure-img" width="400"></p>
+<figcaption><a href="https://dl.acm.org/doi/pdf/10.1145/358699.358710">Report of the Public Cryptography Study Group</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="export-controls" class="level3">
+<h3 class="anchored" data-anchor-id="export-controls">Export controls</h3>
+<p>Even after <em>Bernstein v. United States</em>, cryptography is still subject to some export restrictions by the:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/International_Traffic_in_Arms_Regulations">International Traffic in Arms Regulations</a>, which directly cover military equipment, and <!-- think: a missile --></li>
+<li><a href="https://en.wikipedia.org/wiki/Export_Administration_Regulations">Export Administration Regulations</a>, which broadly cover technology that can be used by the military <!-- think: a radar system used by a missile --></li>
+</ul>
+<!-- they can restrict transfer to specific people or nations, and they can restrict the sale of certain items -->
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:62%;">
+<p>Export controls are a real thing, and people occasionally are imprisoned for it. They are also broad: technically, this very lecture constitutes an ‘export’ of crypto knowledge.</p>
+<div class="fragment">
+<p>Both ITAR and EAR exempt <strong>fundamental research</strong> from export controls, as long as it is:</p>
+<ul>
+<li>Published and shared broadly with the scientific community</li>
+<li>Not subject to any restrictions on what can be published <!-- for example, through signing an NDA with a company --> <!-- If you sell a commercial product that uses cryptography, you might have to report this to the [Bureau of Industry and Security](https://media.bis.gov/). --> <!-- One exemption here is if the primary function of your product is not computing, such as the use of DRM or anti-piracy tools that we will discuss next. --></li>
+</ul>
+</div>
+</div><div class="column" style="width:3%;">
+
+</div><div class="column" style="width:35%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-2a-export-control.png" class="img-fluid figure-img" width="400"></p>
+<figcaption>image source: <a href="https://archives.fbi.gov/archives/knoxville/press-releases/2012/former-university-of-tennessee-professor-john-reece-roth-begins-serving-four-year-prison-sentence-on-convictions-of-illegally-exporting-military-research-data">fbi.gov</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Remember, this is not legal advice! If you find yourself in a situation where you need actual legal advice, talk to the <a href="https://www.bu.edu/law/experiential-learning/clinics/bu-mit-student-innovations-law-clinic/">BU/MIT Student Innovations Law Clinic</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="crypto-and-intellectual-property" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="crypto-and-intellectual-property"><span class="header-section-number">24.3</span> Crypto and Intellectual Property</h2>
+<p>The <a href="https://www.archives.gov/founding-docs/constitution-transcript">U.S. Constitution</a> itself says that:</p>
+<blockquote class="blockquote">
+<p>The Congress shall have Power … To promote the Progress of Science and useful Arts, by securing for limited Times to Authors and Inventors the exclusive Right to their respective Writings and Discoveries</p>
+<p>– United States Constitution, Article I, Section 8, Clause 8</p>
+</blockquote>
+<div class="fragment">
+<p><strong>Interactive question.</strong> This sentence essentially refers to intellectual property. Where do you think that cryptography most connects to IP law?</p>
+<ol type="A">
+<li><em>Copyrights</em>, which protect creative expressions (like books)</li>
+<li><em>Patents</em>, which protect scientific inventions (like the <!-- incandescent --> light bulb)</li>
+<li><em>Trademarks</em>, which protect brand names (like Coca-Cola®)</li>
+<li><em>Trade secrets</em>, which protect confidential business data (like the the Coca-Cola formula)</li>
+</ol>
+</div>
+<div class="fragment">
+<p>The answer, perhaps surprisingly, is <em>copyright law</em>.</p>
+<ul>
+<li>Cryptographers tend to <a href="https://csrc.nist.gov/news/1997/requesting-candidate-algorithm-nominations-for-aes">avoid patents</a> since crypto only works if it is universally available <!-- https://www.cs.ucdavis.edu/~rogaway/ocb/ocb-back.htm#patent:phil --> <!-- For instance, NIST's 1997 [Request for AES Candidates](https://csrc.nist.gov/news/1997/requesting-candidate-algorithm-nominations-for-aes) states that "it is intended that the AES will specify an unclassified, publicly disclosed encryption algorithm _available royalty-free worldwide_." --> <!-- Specific cryptosystems built by companies can have trademarks, but the underlying algorithms discussed in this course typically don't have trademarks. --></li>
+<li>Cryptographers avoid trade secrets due to Kerckhoffs’s principle <!-- which says that crypto protocols _should not require secrecy_ --></li>
+</ul>
+</div>
+<hr>
+<section id="anti-circumvention" class="level3">
+<h3 class="anchored" data-anchor-id="anti-circumvention">Anti-circumvention</h3>
+<p>One use of encryption today is to stop piracy <!-- for example: of songs, movies, and video games --> using Digital Rights Management (DRM) and anti-cheat software. Unlike all of the scenarios we have discussed in this course:</p>
+<ul>
+<li>DRM software is running on your computer, and yet</li>
+<li>From the perspective of the song, movie, or video game studio: <em>you</em> are Mallory</li>
+</ul>
+<div class="fragment">
+<p>The Digital Millenium Copyright Act’s <a href="https://www.law.cornell.edu/uscode/text/17/1201">anti-circumvention rule</a> says that: “No person shall circumvent a technological measure that effectively controls access to a [copyrighted] work.”</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>A <em>technological measure</em>, for our purposes, means encryption</p></li>
+<li><p>The DMCA states that:</p>
+<blockquote class="blockquote">
+<p>a technological measure “effectively controls access to a work” if the measure, in the ordinary course of its operation, requires the application of information, or a process or a treatment, with the authority of the copyright owner, to gain access to the work</p>
+</blockquote></li>
+<li><p>The DMCA also defines that:</p>
+<blockquote class="blockquote">
+<p>to “circumvent a technological measure” means to descramble a scrambled work, to decrypt an encrypted work, or otherwise to avoid, bypass, remove, deactivate, or impair a technological measure, without the authority of the copyright owner</p>
+</blockquote></li>
+</ul>
+</div>
+<div class="fragment">
+<p>Essentially, the DMCA says that you can be liable if you use your cryptographic knowledge to break the encryption that is used to prevent copying of copyrighted data… even if that encryption is not good.</p>
+<ul>
+<li>Example: <!-- we saw this in the homework --> the crypto used in the Playstation 3 used ECDSA but suffered from <a href="https://deeprnd.medium.com/decoding-the-playstation-3-hack-unraveling-the-ecdsa-random-generator-flaw-e9074a51b831">reused randomness</a>. Even so, <a href="https://www.wired.com/2011/04/sony-settles-ps3-lawsuit/">Sony sued the person who publicized this bug</a> under the DMCA.</li>
+<li>The DMCA exempts “security testing,” if you have the permission of the system designer.</li>
+<li>Nowadays, the Library of Congress allows an exception for any “<a href="https://www.copyright.gov/1201/2024/2024_Section_1201_Registers_Recommendation.pdf">good-faith security research</a>.” But this exception only applies for 3 years, and the Library of Congress can decide not to renew it.</li>
+<li>Prof.&nbsp;Matt Green and the EFF <a href="https://www.eff.org/cases/green-v-us-department-justice">recently sued</a> the U.S. Department of Justice to challenge that anti-circumvention law infringes on his First Amendment rights as a cryptanalyst, but the Court of Appeals for the D.C. Circuit <a href="https://www.eff.org/node/109878">rejected this challenge</a>.</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-warning">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>If you are studying a closed-source cryptographic algorithm without permission of its designer, then I recommend talking with the <a href="https://www.bu.edu/law/experiential-learning/clinics/bu-mit-student-innovations-law-clinic/">BU/MIT Student Innovations Law Clinic</a> to discuss your legal rights as well as your responsibilities, obligations, and risks.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="computer-fraud-and-abuse-act" class="level3">
+<h3 class="anchored" data-anchor-id="computer-fraud-and-abuse-act">Computer Fraud and Abuse Act</h3>
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Regardless of whether you obtain permission of the designer of a cryptographic <em>algorithm</em>, you must <strong>always, always, always</strong> obtain permission of the owner of any <em>device</em> that you study. <!-- analogy to lockpicking: it's okay to study lockpicking on your own locks, but not on somebody else's front door --></p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>The <a href="https://www.law.cornell.edu/uscode/text/18/1030">Computer Fraud and Abuse Act</a> is the law in the United States that governs hacking. It makes the following (and more) a crime:</p>
+<blockquote class="blockquote">
+<ul>
+<li>intentionally accesses a computer <strong>without authorization or exceeds authorized access</strong>, and thereby obtains… information from any protected computer</li>
+<li>knowingly and with intent to defraud, accesses a protected computer <strong>without authorization, or exceeds authorized access</strong>, and by means of such conduct … obtains anything of value</li>
+<li>intentionally accesses a protected computer <strong>without authorization</strong>, and as a result of such conduct, causes damage and loss</li>
+</ul>
+</blockquote>
+</div>
+<div class="fragment">
+<p>The CFAA defines a “protected computer” to include any computer used in interstate or foreign commerce… which nowadays can be applied to every computer run by any company in the world.</p>
+<p>Do not use other people’s computers without their authorization!</p>
+</div>
+<div class="fragment">
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>If you ever find yourself in a situation where you believe you might have violated the provisions of the CFAA, stop everything and immediately go to the <a href="https://www.bu.edu/law/experiential-learning/clinics/bu-mit-student-innovations-law-clinic/">BU/MIT Student Innovations Law Clinic</a>!</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="crypto-and-the-fourth-amendment" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="crypto-and-the-fourth-amendment"><span class="header-section-number">24.4</span> Crypto and the Fourth Amendment</h2>
+<p>The Fourth Amendment to the U.S. Constitution says:</p>
+<blockquote class="blockquote">
+<p>The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable <strong>searches and seizures</strong>, shall not be violated, and no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.</p>
+</blockquote>
+<p>Essentially, the Fourth Amendment constrains government <em>surveillance</em>. But note that it does not <em>prohibit</em> surveillance entirely. <!-- that is what police investigations are, at their core --></p>
+<div class="fragment">
+<p><strong>Interactive question.</strong> Which of these scenarios most directly involves cryptography and the Fourth Amendment?</p>
+<ol type="A">
+<li>The government compels a technology company to change the crypto algorithm that it uses <!-- mostly a 1A issue --></li>
+<li>The government compels a technology company to provide the keys used in client-server crypto</li>
+<li>The government compels you to provide the keys used in end-to-end crypto <!-- involves 4A but also mostly 5A --></li>
+<li>The government compels you not to use modern, strong crypto <!-- lots of reasons why this is challenging --></li>
+</ol>
+</div>
+<hr>
+<section id="legal-constraints-on-digital-searches" class="level3">
+<h3 class="anchored" data-anchor-id="legal-constraints-on-digital-searches">Legal constraints on digital searches</h3>
+<p>Let’s focus on the obligations of technology companies to respond to law enforcement.</p>
+<div class="fragment">
+<p>Legally: in the United States, the <a href="https://en.wikipedia.org/wiki/Electronic_Communications_Privacy_Act">Electronic Communications Privacy Act</a> imposes different requirements on different types of data.</p>
+<ul>
+<li>Providing real-time surveillance of content (like a phone wiretap) requires a strong “super warrant”</li>
+<li>Providing real-time surveillance of metadata (who is talking to whom) only requires a subpoena where the government attests that the information it will obtain is “relevant” to a case</li>
+<li>Access to stored content on a hard drive is generally similar: accessing content requires a warrant but metadata does not</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Technologically: even if the government obtains a legal warrant, is the data even accessible to them if cryptography is used?</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>For telecommunication companies specifically, the 1994 <a href="https://en.wikipedia.org/wiki/Communications_Assistance_for_Law_Enforcement_Act">Communications Assistance for Law Enforcement Act</a> requires that any crypto built by telecommunication companies must make it possible for the government to perform targeted wiretapping</li>
+<li>Technology companies are generally not subject to CALEA, and typically can offer end-to-end encryption… but if they <em>choose</em> to use client-server crypto and hold onto cryptographic keys, then they can be subject to warrants + subpoenas to provide these keys to the government</li>
+</ul>
+</div>
+<hr>
+</section>
+<section id="crypto-war-3-key-duration" class="level3">
+<h3 class="anchored" data-anchor-id="crypto-war-3-key-duration">Crypto War 3: key duration</h3>
+<p>Hence, in the United States today:</p>
+<ul>
+<li>WhatsApp or iCloud can use end-to-end encryption, even for voice and video calls</li>
+<li>But telephone calls (that go through AT&amp;T, T-Mobile, Verizon, etc) cannot</li>
+</ul>
+<div class="fragment">
+<p>In the newest wave of the “crypto wars,” some national governments have pushed for:</p>
+<ul>
+<li>Client-server encryption rather than end-to-end encryption</li>
+<li>Long-term keys without deniability and forward/backward secrecy</li>
+</ul>
+<p>so the tech companies have a copy of the key that can be fetched by the government with a warrant or subpoena.</p>
+</div>
+<hr>
+</section>
+<section id="legal-incentives-to-use-good-crypto" class="level3">
+<h3 class="anchored" data-anchor-id="legal-incentives-to-use-good-crypto">Legal incentives to use good crypto</h3>
+<p>There is one word that is often associated with the Fourth Amendment but conspicuously absent from its text: <strong>privacy</strong>. Let’s move away from the Fourth Amendment and talk about privacy law.</p>
+<div class="fragment">
+<p>The law provides some incentives to use good cryptography.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li><p>Using its power to regulate commerce, Congress has passed laws to protect data in domains like <a href="https://www.hhs.gov/hipaa/index.html">healthcare</a> , <a href="https://studentprivacy.ed.gov/ferpa">education</a>, and <a href="https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act">finance</a>. These laws tend to <a href="https://www.hhs.gov/hipaa/for-professionals/faq/2001/is-the-use-of-encryption-mandatory-in-the-security-rule/index.html">promote strong incentives</a> to use encryption to protect data at rest and in use.</p></li>
+<li><p>If a company suffers from a data breach, their liability can depend on whether their data security practices were “<a href="https://www.cisecurity.org/insights/white-papers/reasonable-cybersecurity-guide">reasonable</a>.” Following established <a href="https://www.lawinsider.com/dictionary/best-practice">best practices</a> like using strong encryption is important to defend one’s actions as reasonable.</p></li>
+<li><p>If (when?) a company violates its own stated privacy policies or misrepresents its products in a deceptive way, the <a href="https://www.ftc.gov/">U.S. Federal Trade Commission</a> can sue the company, and this often results in the company agreeing to a Consent Order and promising to follow good information security practices.</p></li>
+</ul>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><strong>Example.</strong> Zoom previously misrepresented its encryption scheme as end-to-end encrypted, when it was not. Now they show the difference clearly, and have agreed to follow this <a href="https://www.ftc.gov/system/files/documents/cases/1923167zoomacco2.pdf">consent order</a>.</p>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/13-zoom-e2e.png" class="img-fluid figure-img" width="300"></p>
+<figcaption>End-to-end encrypted</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:25%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/13-zoom-cs.png" class="img-fluid figure-img" width="300"></p>
+<figcaption>Not end-to-end encrypted</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="crypto-and-the-fifth-amendment" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="crypto-and-the-fifth-amendment"><span class="header-section-number">24.5</span> Crypto and the Fifth Amendment</h2>
+<p>The Fifth Amendment to the U.S. Constitution says, in part:</p>
+<blockquote class="blockquote">
+<p>No person… shall be compelled in any criminal case to be a witness against himself, nor be deprived of life, liberty, or property, without due process of law</p>
+</blockquote>
+<div class="fragment">
+<p>The United States Supreme Court has repeatedly stated that:</p>
+<ul>
+<li>“the privilege protects the innocent as well as the guilty” (<a href="https://supreme.justia.com/cases/federal/us/532/17/">Ohio v. Reiner (2001)</a>)</li>
+<li>“one of the basic functions of the privilege is to protect innocent men” (<a href="https://supreme.justia.com/cases/federal/us/353/391/">Grunewald v. United States (1957)</a>)</li>
+<li>“Too many, even those who should be better advised, view this privilege as a shelter for wrongdoers. They too readily assume that those who invoke it are either guilty of crime or commit perjury in claiming the privilege.” (<a href="https://supreme.justia.com/cases/federal/us/350/422/">Ullmann v. United States (1956)</a>)</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:80%;">
+<!-- related to the last interactive question -->
+<p><strong>Question.</strong> Can the police compel you to enter the password to unlock (and decrypt) the contents of your laptop or phone?</p>
+<div class="fragment">
+<ul>
+<li>More than 100 countries provide some form of a <a href="https://en.wikipedia.org/wiki/Right_to_silence">right to silence</a></li>
+<li>The United States has a right against self-incrimination, which is slightly different…</li>
+</ul>
+</div>
+</div><div class="column" style="width:3%;">
+
+</div><div class="column" style="width:17%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/25-5a-consent.png" class="img-fluid figure-img" width="100"></p>
+<figcaption>image source: <a href="https://www.commondreams.org/media-library/image.jpg?id=32146950">commondreams.org</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>The privilege against self-incrimination only applies to acts that are:</p>
+<ul>
+<li><em>Compelled</em>, so it does not apply if you <a href="https://www.youtube.com/watch?v=d-7o9xYp7eE">voluntarily talk to the police</a></li>
+<li><em>Incriminating</em> (which is almost always possible)</li>
+<li><em>Testimonial</em>, meaning that it relates to the contents of your mind</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Since entering a passcode uses your mind, let’s delve deeper into the idea of “testimony.” Based on the 1977 court case <a href="https://supreme.justia.com/cases/federal/us/425/391/">Fisher v. United States</a>, testimony covers:</p>
+<ul>
+<li><em>Direct testimony</em>, like written and oral statements</li>
+<li><em>Indirect testimony</em>, where “compliance with the subpoena tacitly concedes [your] belief”</li>
+<li>…but not if the indirect testimony is a <em>foregone conclusion</em>, meaning that the government already knows the testimonial information <!-- example: OJ putting on a glove --></li>
+</ul>
+</div>
+<div class="fragment">
+<p>With this legal background, let’s return to the question.</p>
+<p><strong>Question.</strong> Can the police compel you to enter the password to unlock (and decrypt) the contents of your laptop or phone?</p>
+</div>
+<div class="fragment">
+<p>Don’t feel bad if you have no idea what the answer to this question should be. Turns out: nobody else knows either.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<blockquote class="blockquote">
+<p>“whether the privilege bars compelled entry of the password (as opposed to its disclosure) depends on a choice of analogy”</p>
+<p>– Prof.&nbsp;Orin Kerr (UC Berkeley Law), <a href="https://harvardlawreview.org/print/vol-134/decryption-originalism-the-lessons-of-burr/">Harvard Law Review, 2021</a></p>
+</blockquote>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:46%;">
+<p><img src="images/25-5a-foregone.png" class="img-fluid" width="400"></p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Several of us at BU have explored this question in detail. First, we looked at the paragraph in which the Supreme Court defines foregone conclusions (emphasis added by me):</p>
+<blockquote class="blockquote">
+<p>Surely the Government is in no way <strong>relying on the “truthtelling”</strong> of the [defendant] to prove the existence of or his access to the documents. The existence and location of the papers are a foregone conclusion, and the [defendant] <strong>adds little or nothing to the sum total of the Government’s information</strong> by conceding that he, in fact, has the papers.</p>
+<p>– U.S. Supreme Court, <a href="https://supreme.justia.com/cases/federal/us/425/391/">decision</a> in <em>Fisher v. United States</em> (1977)</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>Our view is that the Supreme Court’s ideas actually match very well to crypto-style definitions! So, we argued about encryption and the foregone conclusion doctrine directly, without using analogies.</p>
+</div>
+<div class="incremental">
+<ul class="incremental">
+<li>We <a href="https://eprint.iacr.org/2020/862.pdf">precisely defined</a> the idea of “not adding information” as a <em>cryptographic simulator</em> (as we used when defining MPC and ZK proofs)</li>
+<li>We <a href="https://arxiv.org/pdf/2208.02905">precisely defined</a> the idea of “not relying on the truthtelling” using the notion of <em>indistinguishability</em> (as we used when defining EU-CMA, ROR-CPA, and authenticated encryption) <!-- in which Mallory is spun around in a room and does not know which direction has the truth vs the lie --></li>
+</ul>
+</div>
+<div class="fragment">
+<p>In conclusion:</p>
+<ul>
+<li>The law has a lot of influence over how cryptography is used, in both good and bad ways</li>
+<li>But maybe crypto also has something to say about how to interpret the law?</li>
+</ul>
+</div>
+<!-- TODO: add something about reasonable particularity? -->
+<hr>
+</section>
+<section id="thanks" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="thanks"><span class="header-section-number">24.6</span> Thanks!</h2>
+<p>I hope you have enjoyed taking this course as much as Julia, Julie, Sean, and I have enjoyed teaching it. We look forward to seeing all of the things you build with your knowledge of cryptography and data security!</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Remember:</p>
+<ul>
+<li>Homework 9 must be submitted by tomorrow at 10pm</li>
+<li>Final exam is next Wednesday at 9-11am in <strong>PHO 205</strong></li>
+</ul>
+</div>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
